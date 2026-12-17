@@ -41,6 +41,7 @@ def main(argv=None):
     s.add_argument("--all", action="store_true", help="every alive game")
 
     c = sub.add_parser("cycle", help="scheduled run: picks work from the clock")
+    c.add_argument("--small", action="store_true", help="bounded rotating batches for Actions")
     c.add_argument("--seed", action="store_true", help="include charts and Rolimons once")
     c.add_argument("--hour", type=int, default=None, help="override UTC hour (testing)")
 
@@ -114,6 +115,8 @@ def main(argv=None):
         # task definition never has to change.
         import datetime as _dt
         hour = a.hour if a.hour is not None else _dt.datetime.now(_dt.timezone.utc).hour
+        if a.small:
+            return collect.small_cycle(con, client, charts=a.seed or hour % 6 == 0)
         daily, six_hourly = hour == 3, hour % 6 == 0
         plan = ("all" if daily else ([1, 2] if six_hourly else [1]))
         charts, rolimons = six_hourly or a.seed, daily or a.seed

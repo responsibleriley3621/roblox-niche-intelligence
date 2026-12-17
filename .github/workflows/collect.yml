@@ -8,7 +8,7 @@ on:
   workflow_dispatch:        # manual trigger, for the first run and for testing
     inputs:
       seed:
-        description: 'Also run full discovery (charts + Rolimons ~8k games)'
+        description: 'Refresh chart positions during this small run'
         type: boolean
         default: false
 
@@ -40,7 +40,7 @@ jobs:
         run: python -m rbx load --data-dir data
 
       - name: Collect
-        run: python -m rbx cycle ${{ inputs.seed && '--seed' || '' }}
+        run: python -m rbx --delay 1 cycle --small ${{ inputs.seed && '--seed' || '' }}
 
       - name: Export back to CSV
         run: python -m rbx export --data-dir data

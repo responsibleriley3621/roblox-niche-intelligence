@@ -16,15 +16,19 @@ history must not depend on a machine being awake, because a missed hour is gone
 for good. Each run rebuilds the database from the committed CSVs, samples, exports,
 and commits the result back.
 
-Cadence is derived from the clock inside `rbx cycle`, so the workflow never changes:
+GitHub runs `python -m rbx --delay 1 cycle --small` hourly. Each run attempts
+up to six batches of 50 games, with the oldest readings first within each group.
 
-| UTC hour | work |
-|---|---|
-| every hour | sample tier 1 (>=5000 CCU) |
-| every 6th hour | + tier 2 (>=300 CCU), + chart positions |
-| 03:00 | + full sample, + Rolimons re-seed |
+- Up to four batches of popular games (5,000 or more concurrent players).
+- One batch of new games from Rolimons, prioritizing new chart entries every
+  six hours or when the manual seed checkbox is selected.
+- One batch of other tracked games, plus unused popular slots.
 
-To seed the tracked universe, run the workflow manually with **seed = true**.
+A rate limit stops the run early. Completed batches are saved together at the
+end of the run. A run with no readings fails. The next run uses saved snapshot
+times to prioritize games that have waited longest. There is no guarantee that
+every game gets sampled each hour or day. The local `cycle` command without
+`--small` retains its original full schedule.
 
 ## Setup
 

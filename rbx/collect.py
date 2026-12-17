@@ -14,7 +14,7 @@ import uuid
 import time
 from typing import Iterable
 
-from .api import Client
+from .api import Client, RateLimited, GAMES_BATCH
 
 # Cadence tiers, assigned by CCU. `playing` is the only fast-moving metric, so
 # the tail does not need hourly resolution.
@@ -97,6 +97,10 @@ def upsert_games(con, client: Client, universe_ids: Iterable[int]) -> int:
     now = _utcnow()
 
     fetched = list(client.games(ids))
+    return _save_details(con, fetched, ids, now)
+
+
+def _save_details(con, fetched, ids, now):
     print(f"Fetched {len(fetched)} games, writing details")
     start = time.monotonic()
     if not fetched:
@@ -196,7 +200,7 @@ def sample(con, client: Client, universe_ids: Iterable[int] | None = None,
     return len(rows)
 
 
-def discover_charts(con, client: Client) -> int:
+def chart_ids(con, client: Client) -> set[int]:
     """Record every chart sort with ranks. `up-and-coming` is the early signal."""
     now = _utcnow()
     session = str(uuid.uuid4())
@@ -209,7 +213,11 @@ def discover_charts(con, client: Client) -> int:
              for rank, g in enumerate(games, 1)],
         )
         found.update(g["universeId"] for g in games)
-    return upsert_games(con, client, found)
+    return found
+
+
+def discover_charts(con, client: Client) -> int:
+    return upsert_games(con, client, chart_ids(con, client))
 
 
 def discover_rolimons(con, client: Client) -> int:
@@ -251,3 +259,79 @@ def discover_keyword(con, client: Client, keyword: str, max_pages: int = 80) -> 
     added = upsert_games(con, client, [i["universeId"] for i in matching])
     return {"niche_id": niche_id, "seen": len(uniq), "matching": len(matching),
             "pages": pages, "exhausted": exhausted, "tracked": added}
+
+
+def small_cycle(con, client: Client, charts=False) -> int:
+    """Use saved readings as a durable rotation queue. Never wait out a 429."""
+    client.retries = 0
+    known = con.execute("""
+        SELECT g.universe_id, g.tier, g.alive
+        FROM games g LEFT JOIN (
+            SELECT universe_id, max(ts) AS sampled FROM game_snapshots GROUP BY 1
+        ) s USING (universe_id)
+        ORDER BY sampled NULLS FIRST, g.universe_id
+    """).fetchall()
+    seen = {uid for uid, _, _ in known}
+    hot = [uid for uid, tier, alive in known if alive and tier == 1]
+    rest = [uid for uid, tier, alive in known if alive and tier != 1]
+    size = GAMES_BATCH
+    total = 0
+    # Keep the first call useful even when a secondary source is unavailable.
+    for slot in range(6):
+        try:
+            if slot == 1:
+                ids = []
+                if charts:
+                    with Run(con, "small:charts", client) as run:
+                        ids = sorted(chart_ids(con, client) - seen)
+                        run.rows = len(ids)
+                with Run(con, "small:discovery", client) as run:
+                    candidates = sorted(set(client.rolimons()) - seen - set(ids))
+                    # Rotate past IDs that Roblox consistently omits.
+                    if candidates:
+                        offset = con.execute(
+                            "SELECT count(*) FROM runs WHERE kind='small:new' AND ok"
+                        ).fetchone()[0] * size % len(candidates)
+                        ids.extend(candidates[offset:] + candidates[:offset])
+                    ids = ids[:size]
+                    run.rows = len(ids)
+                kind = "new"
+            else:
+                queue = rest if slot == 2 or not hot else hot
+                kind = "rotation" if queue is rest else "popular"
+                ids = queue[:size]
+                del queue[:size]
+            if not ids:
+                continue
+            with Run(con, "small:" + kind, client) as run:
+                games = list(client.games(ids))
+                votes = client.votes([g["id"] for g in games]) if games else {}
+                now = _utcnow()
+                con.execute("BEGIN")
+                try:
+                    run.rows = _save_details(con, games, ids, now)
+                    _bulk_insert(con, "game_snapshots", [
+                        (g["id"], now, g.get("playing"), g.get("visits"),
+                         g.get("favoritedCount"), *votes.get(g["id"], (None, None)))
+                        for g in games
+                    ])
+                    missing = set(ids) - {g["id"] for g in games}
+                    if missing and kind != "new":
+                        con.execute("UPDATE games SET alive=FALSE WHERE universe_id IN (SELECT unnest(?))",
+                                    [list(missing)])
+                    con.execute("COMMIT")
+                except Exception:
+                    con.execute("ROLLBACK")
+                    raise
+                total += run.rows
+                print(f"Batch {slot+1} {kind} sampled {run.rows} games, total={total}")
+        except RateLimited as exc:
+            print(f"::warning::{exc}. Saving {total} completed readings.")
+            break
+        except (OSError, RuntimeError, ValueError) as exc:
+            print(f"::warning::Batch {slot+1} stopped ({type(exc).__name__}). Saving {total} readings.")
+            if not total:
+                raise
+            break
+    print(f"sampled {total} games in {client.requests} requests")
+    return 0 if total else 1

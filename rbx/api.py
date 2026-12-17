@@ -37,6 +37,10 @@ SORT_CONTENT_URL = "https://apis.roblox.com/explore-api/v1/get-sort-content"
 ROLIMONS_URL = "https://api.rolimons.com/games/v1/gamelist"
 
 
+class RateLimited(RuntimeError):
+    pass
+
+
 class Client:
     """Polite, retrying JSON client. Counts its own requests for the run log."""
 
@@ -140,7 +144,8 @@ class Client:
                     continue
             if status == 429 or 500 <= status < 600:
                 if attempt == self.retries:
-                    raise RuntimeError(f"HTTP {status} from {url[:90]} after retries")
+                    error = RateLimited if status == 429 else RuntimeError
+                    raise error(f"HTTP {status} from {url[:90]} after retries")
                 retry_after = headers.get("Retry-After")
                 if retry_after:
                     wait = float(retry_after)
