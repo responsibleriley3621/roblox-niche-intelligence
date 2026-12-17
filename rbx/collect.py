@@ -269,6 +269,7 @@ def small_cycle(con, client: Client, charts=False) -> int:
         FROM games g LEFT JOIN (
             SELECT universe_id, max(ts) AS sampled FROM game_snapshots GROUP BY 1
         ) s USING (universe_id)
+        WHERE g.universe_id IN (SELECT universe_id FROM chart_positions)
         ORDER BY sampled NULLS FIRST, g.universe_id
     """).fetchall()
     seen = {uid for uid, _, _ in known}
@@ -280,22 +281,21 @@ def small_cycle(con, client: Client, charts=False) -> int:
     for slot in range(6):
         try:
             if slot == 1:
-                ids = []
                 if charts:
                     with Run(con, "small:charts", client) as run:
-                        ids = sorted(chart_ids(con, client) - seen)
-                        run.rows = len(ids)
-                with Run(con, "small:discovery", client) as run:
-                    candidates = sorted(set(client.rolimons()) - seen - set(ids))
-                    # Rotate past IDs that Roblox consistently omits.
-                    if candidates:
-                        offset = con.execute(
-                            "SELECT count(*) FROM runs WHERE kind='small:new' AND ok"
-                        ).fetchone()[0] * size % len(candidates)
-                        ids.extend(candidates[offset:] + candidates[:offset])
-                    ids = ids[:size]
-                    run.rows = len(ids)
-                kind = "new"
+                        run.rows = len(chart_ids(con, client))
+                # Only Roblox chart IDs are universe IDs. Keep a backlog of
+                # chart entries across runs without importing place IDs.
+                ids = [row[0] for row in con.execute("""
+                    SELECT universe_id FROM chart_positions
+                    WHERE universe_id NOT IN (SELECT universe_id FROM games)
+                    GROUP BY universe_id ORDER BY max(ts) DESC, min(rank), universe_id
+                    LIMIT ?
+                """, [size]).fetchall()]
+                if not ids:
+                    ids = rest[:size]
+                    del rest[:size]
+                kind = "new" if ids and ids[0] not in seen else "rotation"
             else:
                 queue = rest if slot == 2 or not hot else hot
                 kind = "rotation" if queue is rest else "popular"

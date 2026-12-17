@@ -20,9 +20,15 @@ GitHub runs `python -m rbx --delay 1 cycle --small` hourly. Each run attempts
 up to six batches of 50 games, with the oldest readings first within each group.
 
 - Up to four batches of popular games (5,000 or more concurrent players).
-- One batch of new games from Rolimons, prioritizing new chart entries every
-  six hours or when the manual seed checkbox is selected.
+- One batch of new Roblox chart entries. Refresh chart positions every six
+  hours or when the manual seed checkbox is selected. If no new entries are
+  waiting, use that slot for more tracked games.
 - One batch of other tracked games, plus unused popular slots.
+
+Only games verified by Roblox chart positions are eligible. This excludes
+legacy test records without deleting them. For analysis, filter games and
+snapshots by `universe_id IN (SELECT universe_id FROM chart_positions)`.
+Rolimons list keys are place IDs and cannot be used directly as universe IDs.
 
 A rate limit stops the run early. Completed batches are saved together at the
 end of the run. A run with no readings fails. The next run uses saved snapshot
@@ -41,7 +47,6 @@ python -m rbx init
 
 ```powershell
 python -m rbx discover --charts            # seed from the public charts (~340 games)
-python -m rbx discover --rolimons          # seed from Rolimons (~8k opt-in games)
 python -m rbx discover --keyword Battleground
 python -m rbx sample --all                 # one timestamped reading per tracked game
 python -m rbx sample --tier 1              # hourly tier only (>=5000 CCU)

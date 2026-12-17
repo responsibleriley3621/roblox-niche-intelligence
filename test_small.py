@@ -16,8 +16,6 @@ class Fake:
     def votes(self, ids):
         return {i:(2,1) for i in ids}
 
-    def rolimons(self):
-        return dict.fromkeys(range(1000))
 
 
 class BatchTest(unittest.TestCase):
@@ -25,7 +23,9 @@ class BatchTest(unittest.TestCase):
         c = db.connect(":memory:")
         f = Fake()
         collect.upsert_games(c, f, range(400))
-        f.stop = 4
+        c.execute("INSERT INTO chart_positions SELECT 'test', i, i, 1, now() FROM range(1000) t(i)")
+        collect.upsert_games(c, f, [2000])
+        f.stop = 5
         self.assertEqual(collect.small_cycle(c, f), 0)
         self.assertEqual(c.execute("select count(*) from game_snapshots").fetchone()[0], 100)
         with tempfile.TemporaryDirectory() as tmp:
@@ -35,6 +35,7 @@ class BatchTest(unittest.TestCase):
             store.load(c, tmp)
         self.assertEqual(collect.small_cycle(c, f), 0)
         self.assertEqual(c.execute("select count(*) from game_snapshots").fetchone()[0], 400)
-        self.assertEqual(c.execute("select count(*) from games").fetchone()[0], 500)
+        self.assertEqual(c.execute("select count(*) from games").fetchone()[0], 501)
+        self.assertEqual(c.execute("select count(*) from game_snapshots where universe_id=2000").fetchone()[0], 0)
         self.assertEqual(c.execute("select count(distinct universe_id) from game_snapshots").fetchone()[0], 350)
         c.close()
