@@ -1,0 +1,4 @@
+# The collector runs on Linux CI. A `run: |` block checked out with CRLF fails
+# there with "\r: command not found", so normalise everything to LF.
+* text=auto eol=lf
+*.csv.gz binary

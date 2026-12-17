@@ -1,0 +1,93 @@
+# Roblox niche intelligence
+
+A sampler + queryable database for judging the size and saturation of Roblox game niches.
+
+**Why it exists:** Roblox exposes only *current* values. There is no historical API.
+History exists only because something sampled it, and a gap can never be backfilled.
+So the collector runs on a schedule and never rewrites a past reading.
+
+See [DESIGN.md](DESIGN.md) for the API research, measured rate limits, and the legal
+and market findings behind the design.
+
+## How it runs
+
+Hourly on **GitHub Actions** (`.github/workflows/collect.yml`), not on a PC — the
+history must not depend on a machine being awake, because a missed hour is gone
+for good. Each run rebuilds the database from the committed CSVs, samples, exports,
+and commits the result back.
+
+Cadence is derived from the clock inside `rbx cycle`, so the workflow never changes:
+
+| UTC hour | work |
+|---|---|
+| every hour | sample tier 1 (>=5000 CCU) |
+| every 6th hour | + tier 2 (>=300 CCU), + chart positions |
+| 03:00 | + full sample, + Rolimons re-seed |
+
+To seed the tracked universe, run the workflow manually with **seed = true**.
+
+## Setup
+
+```powershell
+pip install duckdb
+python -m rbx init
+```
+
+## Use
+
+```powershell
+python -m rbx discover --charts            # seed from the public charts (~340 games)
+python -m rbx discover --rolimons          # seed from Rolimons (~8k opt-in games)
+python -m rbx discover --keyword Battleground
+python -m rbx sample --all                 # one timestamped reading per tracked game
+python -m rbx sample --tier 1              # hourly tier only (>=5000 CCU)
+python -m rbx stats
+python -m rbx query "SELECT ..."
+```
+
+Cadence tiers are assigned automatically by CCU, because `playing` is the only
+fast-moving metric: tier 1 >=5000 (hourly), tier 2 >=300 (6-hourly), tier 3 the tail (daily).
+
+## Example: which niches are winner-take-all?
+
+```sql
+SELECT g.genre_l2 AS niche,
+       count(*) AS games,
+       sum(s.playing) AS ccu,
+       round(100.0*max(s.playing)/sum(s.playing),1) AS top_game_pct
+FROM games g JOIN game_snapshots s USING (universe_id)
+GROUP BY 1 HAVING count(*) >= 4 ORDER BY ccu DESC;
+```
+
+`top_game_pct` is the useful column: Turn-based RPG showed **98%** of its concurrent
+players in a single game, while Sports showed 18% — same genre list, completely
+different prospect for a new entrant.
+
+## Two things that will bite you
+
+1. **omni-search is a relevance feed, not a substring filter.** It keeps recommending
+   past the point of relevance, so a result count is only meaningful when the feed
+   *exhausts by itself* and the match count plateaus. `niche_counts.exhausted` records
+   this; a count from a capped crawl is not comparable to a converged one.
+2. **`/v1/games` is rate limited to 300 req/60s** and its 429s carry **no `Retry-After`**.
+   The client paces from `x-ratelimit-remaining` / `x-ratelimit-reset`. A hard burst
+   trips 429 even with budget left, so stay under ~4 req/s.
+
+## What is and isn't published
+
+`rbx export` is the publishing boundary and scrubs as it writes, so the committed
+`data/` never contains:
+
+* **Individual creators' names and IDs.** Roblox creators are often minors, and public
+  availability is not a lawful basis under GDPR. Group (studio) creators are kept --
+  organisations, not individuals.
+* **Game descriptions.** Creator-authored prose: copyrightable, and not ours to
+  redistribute. They also leak individuals indirectly -- one real row read "Game made by
+  <username> and <username>" while its creator field had been correctly scrubbed.
+
+Both remain in your local `roblox.duckdb` for analysis. They are simply never published.
+
+Game *names* are published: they are titles of works and essential to niche matching.
+
+The statistics themselves are facts and not copyrightable (*Feist*). DESIGN.md §3a has
+the legal detail. Not legal advice.

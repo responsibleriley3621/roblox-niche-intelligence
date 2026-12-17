@@ -1,0 +1,8 @@
+# Derived artifact, rebuilt from data/*.csv.gz with `python -m rbx load`.
+# Never commit: a binary blob would grow without bound and conflict constantly.
+roblox.duckdb
+roblox.duckdb.wal
+
+__pycache__/
+*.pyc
+.venv/

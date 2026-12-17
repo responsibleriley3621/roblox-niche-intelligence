@@ -1,0 +1,71 @@
+name: collect
+
+on:
+  schedule:
+    # :07 rather than :00 -- the top of the hour is GitHub's busiest slot and
+    # scheduled runs get delayed or dropped there under load.
+    - cron: '7 * * * *'
+  workflow_dispatch:        # manual trigger, for the first run and for testing
+    inputs:
+      seed:
+        description: 'Also run full discovery (charts + Rolimons ~8k games)'
+        type: boolean
+        default: false
+
+# Never let two runs collect at once: they would fight over the same commit.
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install --quiet duckdb
+
+      - name: Rebuild database from committed CSVs
+        run: python -m rbx load --data-dir data
+
+      - name: Seed the tracked universe (manual runs only)
+        if: inputs.seed
+        run: python -m rbx discover --charts --rolimons
+
+      - name: Collect
+        run: python -m rbx cycle
+
+      - name: Export back to CSV
+        run: python -m rbx export --data-dir data
+
+      - name: Commit
+        run: |
+          git config user.name  "roblox-collector"
+          git config user.email "noreply@github.com"
+          git add data
+          if git diff --staged --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git commit -m "collect: $(date -u +'%Y-%m-%dT%H:%MZ')"
+          # Another run may have pushed while we worked; rebase and retry.
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && \
+              git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          echo "push failed after retries" >&2
+          exit 1
+
+      - name: Report
+        if: always()
+        run: python -m rbx stats
