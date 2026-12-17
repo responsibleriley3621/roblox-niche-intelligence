@@ -23,6 +23,8 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-latest
+    env:
+      PYTHONUNBUFFERED: '1'
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -37,12 +39,8 @@ jobs:
       - name: Rebuild database from committed CSVs
         run: python -m rbx load --data-dir data
 
-      - name: Seed the tracked universe (manual runs only)
-        if: inputs.seed
-        run: python -m rbx discover --charts --rolimons
-
       - name: Collect
-        run: python -m rbx cycle
+        run: python -m rbx cycle ${{ inputs.seed && '--seed' || '' }}
 
       - name: Export back to CSV
         run: python -m rbx export --data-dir data

@@ -41,6 +41,7 @@ def main(argv=None):
     s.add_argument("--all", action="store_true", help="every alive game")
 
     c = sub.add_parser("cycle", help="scheduled run: picks work from the clock")
+    c.add_argument("--seed", action="store_true", help="include charts and Rolimons once")
     c.add_argument("--hour", type=int, default=None, help="override UTC hour (testing)")
 
     e = sub.add_parser("export", help="write tables out as gzipped CSV for git")
@@ -115,13 +116,14 @@ def main(argv=None):
         hour = a.hour if a.hour is not None else _dt.datetime.now(_dt.timezone.utc).hour
         daily, six_hourly = hour == 3, hour % 6 == 0
         plan = ("all" if daily else ([1, 2] if six_hourly else [1]))
+        charts, rolimons = six_hourly or a.seed, daily or a.seed
         print(f"cycle @ {hour:02d}:00 UTC -> sample {plan}"
-              f"{' + charts' if six_hourly else ''}{' + rolimons' if daily else ''}")
-        if six_hourly:
+              f"{' + charts' if charts else ''}{' + rolimons' if rolimons else ''}")
+        if charts:
             with collect.Run(con, "discover:charts", client) as run:
                 run.rows = collect.discover_charts(con, client)
                 print(f"  charts   -> {run.rows} games")
-        if daily:
+        if rolimons:
             with collect.Run(con, "discover:rolimons", client) as run:
                 run.rows = collect.discover_rolimons(con, client)
                 print(f"  rolimons -> {run.rows} games")

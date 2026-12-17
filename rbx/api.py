@@ -108,6 +108,7 @@ class Client:
             # instead of earning a 429 that carries no Retry-After.
             if self.remaining is not None and self.remaining <= 2 and self.reset_in:
                 self.throttled += 1
+                print(f"Rate budget low, waiting {self.reset_in + 1}s")
                 time.sleep(self.reset_in + 1)
                 self.remaining = None
             gap = time.monotonic() - self._last
@@ -125,6 +126,9 @@ class Client:
                 continue
 
             self._read_budget(headers)
+            if self.requests == 1 or self.requests % 20 == 0:
+                print(f"Request {self.requests} {urlsplit(url).path} HTTP {status} "
+                      f"remaining={self.remaining} reset={self.reset_in}s")
             if status == 200:
                 try:
                     return json.loads(body)
@@ -145,6 +149,7 @@ class Client:
                     wait = float(self.reset_in or 60)
                 else:
                     wait = backoff
+                print(f"HTTP {status} on {urlsplit(url).path}, waiting {wait}s")
                 time.sleep(wait)
                 backoff = min(backoff * 2, 60)
                 continue

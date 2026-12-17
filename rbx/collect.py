@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import uuid
+import time
 from typing import Iterable
 
 from .api import Client
@@ -75,6 +76,14 @@ class Run:
         return False  # never swallow the exception
 
 
+def _bulk_insert(con, table, rows):
+    """Bind one list per column so disk-backed DuckDB commits once per batch."""
+    if rows:
+        columns = [list(col) for col in zip(*rows, strict=True)]
+        values = ", ".join("unnest(?)" for _ in columns)
+        con.execute(f"INSERT INTO {table} SELECT {values}", columns)
+
+
 def upsert_games(con, client: Client, universe_ids: Iterable[int]) -> int:
     """Refresh the dimension row for each universe. Records renames.
 
@@ -88,6 +97,8 @@ def upsert_games(con, client: Client, universe_ids: Iterable[int]) -> int:
     now = _utcnow()
 
     fetched = list(client.games(ids))
+    print(f"Fetched {len(fetched)} games, writing details")
+    start = time.monotonic()
     if not fetched:
         return 0
 
@@ -104,7 +115,7 @@ def upsert_games(con, client: Client, universe_ids: Iterable[int]) -> int:
         if existing.get(g["id"]) and existing[g["id"]] != g.get("name")
     ]
     if renames:
-        con.executemany("INSERT INTO game_name_history VALUES (?,?,?,?)", renames)
+        _bulk_insert(con, "game_name_history", renames)
 
     rows = []
     for g in fetched:
@@ -123,10 +134,7 @@ def upsert_games(con, client: Client, universe_ids: Iterable[int]) -> int:
     # ON CONFLICT costs ~6ms/row in DuckDB (a column store), which turned an
     # 8k-game seed into minutes. Staging + one set-based merge is ~0.05s.
     con.execute("CREATE OR REPLACE TEMP TABLE _stage_games AS SELECT * FROM games LIMIT 0")
-    con.executemany(
-        "INSERT INTO _stage_games VALUES (" + ",".join("?" * 18) + ")",
-        [r + (True,) for r in rows],
-    )
+    _bulk_insert(con, "_stage_games", [r + (True,) for r in rows])
     con.execute(
         """INSERT INTO games SELECT * FROM _stage_games
            ON CONFLICT (universe_id) DO UPDATE SET
@@ -139,6 +147,7 @@ def upsert_games(con, client: Client, universe_ids: Iterable[int]) -> int:
              last_detail=excluded.last_detail, tier=excluded.tier, alive=TRUE"""
     )
     con.execute("DROP TABLE IF EXISTS _stage_games")
+    print(f"Database writes took {time.monotonic()-start:.2f}s")
     return len(rows)
 
 
@@ -170,22 +179,20 @@ def sample(con, client: Client, universe_ids: Iterable[int] | None = None,
         up, down = votes.get(uid, (None, None))
         rows.append((uid, now, g.get("playing"), g.get("visits"),
                      g.get("favoritedCount"), up, down))
-    if rows:
-        con.executemany(
-            "INSERT INTO game_snapshots VALUES (?,?,?,?,?,?,?)", rows
-        )
-        # Keep the dimension fresh off the same fetch -- no extra requests.
-        con.executemany(
-            "UPDATE games SET last_seen=?, tier=?, name=? WHERE universe_id=?",
-            [(now, _tier_for(g.get("playing")), g.get("name"), uid)
-             for uid, g in details.items()],
-        )
+    start = time.monotonic()
+    _bulk_insert(con, "game_snapshots", rows)
+    if details:
+        con.execute("""
+            UPDATE games SET last_seen=?, tier=d.tier, name=d.name
+            FROM (SELECT unnest(?) AS uid, unnest(?) AS tier, unnest(?) AS name) d
+            WHERE games.universe_id=d.uid
+        """, [now, list(details), [_tier_for(g.get("playing")) for g in details.values()],
+              [g.get("name") for g in details.values()]])
     missing = [i for i in ids if i not in details]
     if missing:
-        con.executemany(
-            "UPDATE games SET alive=FALSE WHERE universe_id=?",
-            [(i,) for i in missing],
-        )
+        con.execute("UPDATE games SET alive=FALSE WHERE universe_id IN (SELECT unnest(?))",
+                    [missing])
+    print(f"Database writes took {time.monotonic()-start:.2f}s")
     return len(rows)
 
 
@@ -197,8 +204,7 @@ def discover_charts(con, client: Client) -> int:
     for s in client.sorts():
         sort_id = s.get("sortId")
         games = client.sort_content(sort_id, session_id=session)
-        con.executemany(
-            "INSERT INTO chart_positions VALUES (?,?,?,?,?)",
+        _bulk_insert(con, "chart_positions",
             [(sort_id, g["universeId"], rank, g.get("playerCount"), now)
              for rank, g in enumerate(games, 1)],
         )
