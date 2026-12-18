@@ -224,8 +224,10 @@ class Client:
         return items, pages, exhausted
 
     def rolimons(self) -> dict[int, tuple[str, int]]:
-        """Opt-in third-party list: cross-check only. Absence means nothing."""
+        """Public list keyed by place ID. Absence means unknown."""
         d = self.get(ROLIMONS_URL)
+        if not d.get("success") or d.get("game_count") != len(d.get("games") or {}):
+            raise ValueError("Incomplete Rolimons list")
         return {
             int(k): (v[0], v[1]) for k, v in (d.get("games") or {}).items()
         }

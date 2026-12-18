@@ -221,8 +221,10 @@ def discover_charts(con, client: Client) -> int:
 
 
 def discover_rolimons(con, client: Client) -> int:
-    """Opt-in list of ~8k games. Cross-check and seed only."""
-    return upsert_games(con, client, client.rolimons().keys())
+    """Save broad discovery separately from Roblox universe details."""
+    from .discovery import record
+    games = client.rolimons()
+    return record(games, dt.datetime.now(dt.timezone.utc))
 
 
 def discover_keyword(con, client: Client, keyword: str, max_pages: int = 80) -> dict:
@@ -305,6 +307,8 @@ def small_cycle(con, client: Client, charts=False) -> int:
                 continue
             with Run(con, "small:" + kind, client) as run:
                 games = list(client.games(ids))
+                if any(g.get("id") not in ids or not g.get("rootPlaceId") for g in games):
+                    raise RuntimeError("Invalid Roblox detail response")
                 votes = client.votes([g["id"] for g in games]) if games else {}
                 now = _utcnow()
                 con.execute("BEGIN")

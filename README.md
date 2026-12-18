@@ -11,10 +11,25 @@ and market findings behind the design.
 
 ## How it runs
 
-Hourly on **GitHub Actions** (`.github/workflows/collect.yml`), not on a PC — the
-history must not depend on a machine being awake, because a missed hour is gone
-for good. Each run rebuilds the database from the committed CSVs, samples, exports,
-and commits the result back.
+Hourly on the public repository's standard GitHub Actions runner. No paid
+hosting, database or API keys. GitHub may delay or skip scheduled jobs.
+
+1. `python -m rbx.discovery` reads the [Rolimons list](https://api.rolimons.com/games/v1/gamelist)
+   once and commits it before any Roblox calls. The list is a sample, not all
+   Roblox games. Counts can lag. Timestamps are UTC retrieval times.
+2. The existing Roblox sample runs separately for chart-verified games.
+   If discovery fails, the detail pass can still run and the job reports failure.
+
+### Discovery data
+
+`data/rolimons/index.json` stores stable pairs of place ID and latest title.
+Each YYYY-MM-DD.jsonl line contains [UTC epoch seconds, player counts in index
+order]. Null or a missing tail means unobserved. Zero means measured idle.
+The two initial rows were imported from the original local Rolimons captures
+at 04:17 UTC Dec 17 and 23:52 UTC Dec 18, 2026. No estimated history.
+Place IDs must never be sent to the Roblox universe details endpoint.
+
+### Roblox detail data
 
 GitHub runs `python -m rbx --delay 1 cycle --small` hourly. Each run attempts
 up to six batches of 50 games, with the oldest readings first within each group.

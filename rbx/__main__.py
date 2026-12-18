@@ -32,7 +32,7 @@ def main(argv=None):
 
     d = sub.add_parser("discover", help="grow the tracked universe")
     d.add_argument("--charts", action="store_true", help="all chart sorts + ranks")
-    d.add_argument("--rolimons", action="store_true", help="seed from Rolimons (~8k)")
+    d.add_argument("--rolimons", action="store_true", help="save Rolimons place counts separately")
     d.add_argument("--keyword", action="append", default=[], help="keyword niche sweep")
     d.add_argument("--max-pages", type=int, default=80)
 
@@ -90,7 +90,7 @@ def main(argv=None):
         if a.rolimons:
             with collect.Run(con, "discover:rolimons", client) as run:
                 run.rows = collect.discover_rolimons(con, client)
-                print(f"  rolimons  -> {run.rows} games tracked")
+                print(f"  rolimons  -> {run.rows} places recorded")
         for kw in a.keyword:
             with collect.Run(con, f"discover:kw:{kw}", client) as run:
                 r = collect.discover_keyword(con, client, kw, max_pages=a.max_pages)

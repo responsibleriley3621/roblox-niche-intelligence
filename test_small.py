@@ -11,7 +11,7 @@ class Fake:
         self.requests += 1
         if self.requests == self.stop:
             raise RateLimited("HTTP 429")
-        return [dict(id=i, name=str(i), playing=6000 if i<200 else 50) for i in ids]
+        return [dict(id=i, rootPlaceId=i+10000, name=str(i), playing=6000 if i<200 else 50) for i in ids]
 
     def votes(self, ids):
         return {i:(2,1) for i in ids}
