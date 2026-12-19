@@ -306,9 +306,25 @@ def small_cycle(con, client: Client, charts=False) -> int:
             if not ids:
                 continue
             with Run(con, "small:" + kind, client) as run:
-                games = list(client.games(ids))
-                if any(g.get("id") not in ids or not g.get("rootPlaceId") for g in games):
-                    raise RuntimeError("Invalid Roblox detail response")
+                # Roblox sometimes returns a zero-ID placeholder in an otherwise
+                # valid batch. Only store verified rows, never infer their order.
+                valid = {}
+                rejected = 0
+                for game in client.games(ids):
+                    uid = game.get("id") if isinstance(game, dict) else None
+                    place = game.get("rootPlaceId") if isinstance(game, dict) else None
+                    if (type(uid) is not int or uid <= 0 or uid not in ids or uid in valid
+                            or type(place) is not int or place <= 0):
+                        rejected += 1
+                        continue
+                    valid[uid] = game
+                games = list(valid.values())
+                if rejected or not games:
+                    print(f"Batch {slot+1}: kept {len(games)}/{len(ids)} games, "
+                          f"ignored {rejected} invalid or duplicate rows. "
+                          "Unmatched IDs remain eligible for retry.")
+                if not games:
+                    continue
                 votes = client.votes([g["id"] for g in games]) if games else {}
                 now = _utcnow()
                 con.execute("BEGIN")
@@ -320,7 +336,7 @@ def small_cycle(con, client: Client, charts=False) -> int:
                         for g in games
                     ])
                     missing = set(ids) - {g["id"] for g in games}
-                    if missing and kind != "new":
+                    if missing and not rejected and kind != "new":
                         con.execute("UPDATE games SET alive=FALSE WHERE universe_id IN (SELECT unnest(?))",
                                     [list(missing)])
                     con.execute("COMMIT")
