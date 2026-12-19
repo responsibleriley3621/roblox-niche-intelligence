@@ -1,6 +1,8 @@
 """Broad discovery from Rolimons. These keys are place IDs, never universe IDs."""
 import datetime as dt
 import json
+import gzip
+import csv
 from pathlib import Path
 
 from .api import Client
@@ -10,6 +12,20 @@ ROOT = Path("data/rolimons")
 
 def encode(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
+def chart_places(data):
+    """Cross-reference only chart-confirmed universe-to-root mappings."""
+    ids = set()
+    for path in (data/"chart_positions").rglob("*.csv.gz"):
+        with gzip.open(path, "rt", encoding="utf8") as f:
+            ids.update(r["universe_id"] for r in csv.DictReader(f))
+    if not ids:
+        return []
+    with gzip.open(data/"games.csv.gz", "rt", encoding="utf8") as f:
+        return sorted({r["root_place_id"] for r in csv.DictReader(f)
+                       if r["universe_id"] in ids and r["root_place_id"].isdigit()
+                       and int(r["root_place_id"]) > 0})
 
 
 def record(games, when, root=ROOT, minimum=1000):
@@ -29,7 +45,7 @@ def record(games, when, root=ROOT, minimum=1000):
     if ts <= meta["latest"]:
         raise ValueError("Refusing duplicate or out-of-order reading")
     places = dict(meta["places"])
-    if len(games) < len(places) * 0.75 and meta.get("last_size", 0) * 0.75 > len(games):
+    if len(games) < meta.get("last_size", 0) * 0.75:
         raise ValueError("Source list shrank unexpectedly")
     for pid, (name, count) in games.items():
         if type(pid) is not int or pid <= 0 or not isinstance(name, str) or not name.strip():
@@ -40,7 +56,8 @@ def record(games, when, root=ROOT, minimum=1000):
     counts = [games[int(p)][1] if int(p) in games else None for p in places]
     if day not in meta["days"]:
         meta["days"].append(day)
-    meta.update(latest=ts, last_size=len(games), places=list(places.items()))
+    meta.update(latest=ts, last_size=len(games), places=list(places.items()),
+                chart_places=chart_places(root.parent))
     with (root / (day + ".jsonl")).open("a", encoding="utf8", newline="\n") as f:
         f.write(encode([ts, counts]) + "\n")
     tmp = index.with_suffix(".tmp")

@@ -29,6 +29,25 @@ The two initial rows were imported from the original local Rolimons captures
 at 04:17 UTC Dec 17 and 23:52 UTC Dec 18, 2026. No estimated history.
 Place IDs must never be sent to the Roblox universe details endpoint.
 
+### Breakout dashboard
+
+Download [Roblox-dashboard.html](Roblox-dashboard.html) and open it locally.
+The repository template fetches public data on open. For an offline copy, save
+[Refresh-dashboard.py](Refresh-dashboard.py) beside it and run
+`python Refresh-dashboard.py` (Python 3.10+, standard library only).
+The embedded copy has a manual refresh button and retains eight days of history.
+The original DuckDB export stays separate.
+
+Default scope excludes root place IDs from previously recorded Roblox chart
+positions, using the last committed detail pass. Unmatched places are discovery
+candidates, not proof of never charting. A breakout needs at least 100 starting
+players, 2x growth and 1,000 players at the end. Title patterns can overlap.
+Emerging themes require five or more titles with starting counts of at least 100,
+median growth of 20% or higher, at least three games up 25% or more, and positive
+net gains. Inspect the underlying games before acting on a title pattern.
+The default uses a 24-hour comparison within 90 minutes when possible, otherwise
+the earliest loaded reading. Short intervals and repeated source counts can be noisy.
+
 ### Roblox detail data
 
 GitHub runs `python -m rbx --delay 1 cycle --small` hourly. Each run attempts

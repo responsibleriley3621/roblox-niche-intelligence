@@ -1,10 +1,11 @@
 import datetime as dt
 import json
+import gzip
 import tempfile
 import unittest
 from pathlib import Path
 
-from rbx.discovery import record
+from rbx.discovery import record, chart_places
 
 
 class DiscoveryTest(unittest.TestCase):
@@ -29,3 +30,13 @@ class DiscoveryTest(unittest.TestCase):
                 save({11: ("First", 1), 12: ("Second", 1)}, 1)
             self.assertEqual(index.read_bytes(), saved)
             self.assertEqual(len(files[-1].read_text().splitlines()), 1)
+
+    def test_only_chart_verified_root_places(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'chart_positions').mkdir()
+            with gzip.open(root / 'chart_positions/one.csv.gz', 'wt') as f:
+                print('universe_id', '100', '300', sep=chr(10), file=f)
+            with gzip.open(root / 'games.csv.gz', 'wt') as f:
+                print('universe_id,root_place_id', '100,900', '200,800', '300,0', sep=chr(10), file=f)
+            self.assertEqual(chart_places(root), ['900'])
