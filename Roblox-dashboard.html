@@ -115,8 +115,12 @@ $('down').onclick=()=>{
 async function refresh(){
  let button=$('refresh');button.disabled=true;button.textContent='Refreshing…';
  try{
- const read=async path=>{let r=await fetch('https://raw.githubusercontent.com/responsibleriley3621/roblox-niche-intelligence/master/data/rolimons/'+path,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();return r.text()};
+ const revision=await fetch('https://api.github.com/repos/responsibleriley3621/roblox-niche-intelligence/commits/master',{headers:{Accept:'application/vnd.github.sha'},credentials:'omit',signal:AbortSignal.timeout(18000)});
+ const sha=(await revision.text()).trim();
+ if(!/^[a-f0-9]{40}$/.test(sha))throw Error();
+ const read=async path=>{let r=await fetch('https://raw.githubusercontent.com/responsibleriley3621/roblox-niche-intelligence/'+sha+'/data/rolimons/'+path,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();return r.text()};
  let meta=JSON.parse(await read('index.json'));
+ if(!meta.chart_places?.length)throw Error();
  if(latest&&meta.latest<latest[0])throw Error();
  if(!latest||meta.latest>latest[0]){
  let days=meta.days.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Date.parse(d)/1000+86400>=meta.latest-8*86400);

@@ -4,17 +4,29 @@ import urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
-BASE = "https://raw.githubusercontent.com/responsibleriley3621/roblox-niche-intelligence/master/data/rolimons/"
+BASE = "https://raw.githubusercontent.com/responsibleriley3621/roblox-niche-intelligence/{revision}/data/rolimons/"
 DEST = Path(__file__).resolve().with_name("Roblox-dashboard.html")
 
 
-def download(name):
-    with urllib.request.urlopen(BASE + name, timeout=30) as r:
+def revision_reader():
+    url = "https://api.github.com/repos/responsibleriley3621/roblox-niche-intelligence/commits/master"
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/vnd.github.sha"}), timeout=30) as r:
+        sha = r.read().decode("ascii").strip()
+    if len(sha) != 40 or not all(ch in "0123456789abcdef" for ch in sha):
+        raise ValueError("No GitHub revision")
+    return lambda name: download(name, sha)
+
+
+def download(name, sha):
+    with urllib.request.urlopen(BASE.format(revision=sha) + name, timeout=30) as r:
         return r.read().decode("utf8")
 
 
-def refresh(read=download, dest=DEST):
+def refresh(read=None, dest=DEST):
+    read = read or revision_reader()
     meta = json.loads(read("index.json"))
+    if not meta.get("chart_places"):
+        raise ValueError("Chart mapping unavailable. Retry when GitHub has refreshed its cache.")
     end = meta["latest"]
     series = []
     for day in meta["days"]:
