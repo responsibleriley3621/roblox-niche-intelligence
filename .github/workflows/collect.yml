@@ -1,18 +1,12 @@
 name: collect
-
 on:
   schedule:
-    # :07 rather than :00 -- the top of the hour is GitHub's busiest slot and
-    # scheduled runs get delayed or dropped there under load.
     - cron: '7 * * * *'
-  workflow_dispatch:        # manual trigger, for the first run and for testing
-    inputs:
-      seed:
-        description: 'Refresh chart positions during this small run'
-        type: boolean
-        default: false
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/collect.yml']
 
-# Never let two runs collect at once: they would fight over the same commit.
 concurrency:
   group: collect
   cancel-in-progress: false
@@ -23,63 +17,38 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-latest
-    env:
-      PYTHONUNBUFFERED: '1'
-    timeout-minutes: 20
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Discover and persist Rolimons places
-        id: broad
+      - name: Collect Rolimons
+        run: python -m rbx.discovery
+
+      - name: Search one rotating Roblox keyword
         continue-on-error: true
+        timeout-minutes: 1
+        run: python -m rbx.keywords
+
+      - name: Generate the first report of the UTC day
+        if: success()
+        run: python -m rbx.report
+
+      - name: Save observations and reports
+        if: always() && !cancelled()
         run: |
-          python -m rbx.discovery
           git config user.name "roblox-collector"
           git config user.email "noreply@github.com"
           git add data/rolimons
+          if [ -d data/search ]; then git add data/search; fi
+          if [ -d reports ]; then git add reports; fi
+          if git diff --staged --quiet; then exit 0; fi
           git commit -m "discovery: $(date -u +'%Y-%m-%dT%H:%MZ')"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-
-      - name: Install
-        run: pip install --quiet duckdb
-
-      - name: Rebuild database from committed CSVs
-        run: python -m rbx load --data-dir data
-
-      - name: Collect
-        run: python -m rbx --delay 1 cycle --small ${{ inputs.seed && '--seed' || '' }}
-
-      - name: Export back to CSV
-        run: python -m rbx export --data-dir data
-
-      - name: Commit
-        run: |
-          git config user.name  "roblox-collector"
-          git config user.email "noreply@github.com"
-          git add -- data ":!data/rolimons"
-          if git diff --staged --quiet; then
-            echo "no change"
-            exit 0
-          fi
-          git commit -m "collect: $(date -u +'%Y-%m-%dT%H:%MZ')"
-          # Another run may have pushed while we worked; rebase and retry.
           for i in 1 2 3; do
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && \
+            git pull --rebase origin "${GITHUB_REF_NAME}" && \
               git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep 5
           done
-          echo "push failed after retries" >&2
           exit 1
-
-      - name: Report
-        if: always()
-        run: python -m rbx stats
-
-      - name: Flag incomplete discovery
-        if: always() && steps.broad.outcome != 'success'
-        run: exit 1

@@ -9,16 +9,30 @@ So the collector runs on a schedule and never rewrites a past reading.
 See [DESIGN.md](DESIGN.md) for the API research, measured rate limits, and the legal
 and market findings behind the design.
 
+## [Read the daily game ideas](reports/latest.md)
+
+The [report archive](reports/) contains a dated Markdown report for each UTC day.
+Open [the workflow](https://github.com/responsibleriley3621/roblox-niche-intelligence/actions/workflows/collect.yml)
+to see collection status. The design notes and DuckDB commands below describe
+the original research tools. The scheduled pipeline uses only Python 3.12.
+
 ## How it runs
 
-Hourly on the public repository's standard GitHub Actions runner. No paid
-hosting, database or API keys. GitHub may delay or skip scheduled jobs.
+Every hour at :07 UTC, subject to GitHub scheduling delays, the public repository
+uses a standard Linux runner. No AI credits, hosting subscriptions or API keys.
 
-1. `python -m rbx.discovery` reads the [Rolimons list](https://api.rolimons.com/games/v1/gamelist)
-   once and commits it before any Roblox calls. The list is a sample, not all
-   Roblox games. Counts can lag. Timestamps are UTC retrieval times.
-2. The existing Roblox sample runs separately for chart-verified games.
-   If discovery fails, the detail pass can still run and the job reports failure.
+1. Save the public [Rolimons list](https://api.rolimons.com/games/v1/gamelist).
+2. Search one rotating phrase from [keywords.py](rbx/keywords.py), oldest attempt
+   first. Only the first page of unsponsored results is saved, in data/search.
+   Missing or throttled searches are recorded and do not block the report.
+3. The first successful capture each UTC day creates a dated report and updates
+   [latest.md](reports/latest.md). Subsequent runs leave that report unchanged.
+   The report compares the nearest prior-day reading within 90 minutes, counts
+   repeated breakouts, and lists keyword results outside the current sample.
+   The dashboard shows newer observations as they arrive.
+4. Each idea comes from [an editable library](rbx/ideas.py), selected by median
+   change in related title keywords. The ideas are prompts for playtests.
+   Published examples are not evidence of low competition.
 
 ### Discovery data
 
@@ -38,8 +52,8 @@ The repository template fetches public data on open. For an offline copy, save
 The embedded copy has a manual refresh button and retains eight days of history.
 The original DuckDB export stays separate.
 
-Default scope excludes root place IDs from previously recorded Roblox chart
-positions, using the last committed detail pass. Unmatched places are discovery
+Default scope includes the whole current Rolimons list. Chart filters use
+archived positions from before the switch. Unmatched places are discovery
 candidates, not proof of never charting. A breakout needs at least 100 starting
 players, 2x growth and 1,000 players at the end. Title patterns can overlap.
 Emerging themes require five or more titles with starting counts of at least 100,
@@ -48,27 +62,13 @@ net gains. Inspect the underlying games before acting on a title pattern.
 The default uses a 24-hour comparison within 90 minutes when possible, otherwise
 the earliest loaded reading. Short intervals and repeated source counts can be noisy.
 
-### Roblox detail data
+### Archived Roblox details
 
-GitHub runs `python -m rbx --delay 1 cycle --small` hourly. Each run attempts
-up to six batches of 50 games, with the oldest readings first within each group.
+The workflow no longer runs game details, votes, charts or DuckDB. Their old
+files remain available for historical research. Rolimons and search results
+share root place IDs. Neither is used as a universe ID.
 
-- Up to four batches of popular games (5,000 or more concurrent players).
-- One batch of new Roblox chart entries. Refresh chart positions every six
-  hours or when the manual seed checkbox is selected. If no new entries are
-  waiting, use that slot for more tracked games.
-- One batch of other tracked games, plus unused popular slots.
-
-Only games verified by Roblox chart positions are eligible. This excludes
-legacy test records without deleting them. For analysis, filter games and
-snapshots by `universe_id IN (SELECT universe_id FROM chart_positions)`.
-Rolimons list keys are place IDs and cannot be used directly as universe IDs.
-
-A rate limit stops the run early. Completed batches are saved together at the
-end of the run. A run with no readings fails. The next run uses saved snapshot
-times to prioritize games that have waited longest. There is no guarantee that
-every game gets sampled each hour or day. The local `cycle` command without
-`--small` retains its original full schedule.
+## Optional local research tools
 
 ## Setup
 
