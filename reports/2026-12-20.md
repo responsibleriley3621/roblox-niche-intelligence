@@ -61,9 +61,20 @@ These can be older games added to the sample.
 
 ## Targeted searches beyond Rolimons
 
-0 of 0 attempts returned games in the last day. **0 distinct places outside the current list.** Showing 20–999 player games first, then other matches. Counts are from Roblox at search time.
+5 of 5 attempts returned games in the last day. **91 distinct places outside the current list.** Showing 20–999 player games first, then other matches. Counts are from Roblox at search time.
 
-No additional places observed. Missing search results do not imply low competition.
+- [\[UPD\] OverDrive](https://www.roblox.com/games/96127053354886) · 858 players · bus simulator · Dec 20 23:03 UTC
+- [X2🎄 SNACK Defense!](https://www.roblox.com/games/99714898369873) · 756 players · tower defense · Dec 20 23:04 UTC
+- [\[🎁Christmas❄️!\] Mexico Bus Simulator - 95D](https://www.roblox.com/games/76529685424258) · 611 players · bus simulator · Dec 20 23:03 UTC
+- [Find the Needohs! Squishy (190)](https://www.roblox.com/games/109594086153188) · 566 players · find the · Dec 20 23:05 UTC
+- [Find The Pou Poos 💩](https://www.roblox.com/games/76457613648658) · 482 players · find the · Dec 20 23:05 UTC
+- [Bus Explorer Indonesia](https://www.roblox.com/games/116365546508507) · 370 players · bus simulator · Dec 20 23:03 UTC
+- [\[ POLICE 🚓\] BUS MASTER 2](https://www.roblox.com/games/110513527118011) · 358 players · bus simulator · Dec 20 23:03 UTC
+- [☃️ Rootfall: Build and Survive](https://www.roblox.com/games/110712870367080) · 351 players · survival crafting · Dec 20 23:07 UTC
+- [Build & Survive DISASTERS🌊](https://www.roblox.com/games/107889397425643) · 348 players · survival crafting · Dec 20 23:07 UTC
+- [Survive Verity Craft](https://www.roblox.com/games/103717443131823) · 340 players · survival crafting · Dec 20 23:07 UTC
+- [\[🎄CHRISTMAS\] Noobs Tower Defense](https://www.roblox.com/games/85320160130402) · 334 players · tower defense · Dec 20 23:04 UTC
+- [\[UPD\] Find The Dogs (248)](https://www.roblox.com/games/126034325838661) · 326 players · find the · Dec 20 23:05 UTC
 
 ## Reading the evidence
 

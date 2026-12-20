@@ -40,6 +40,7 @@ def breakout(a, b):
 
 
 def render(names, rows, searches):
+    searches = list(searches)
     t, now = rows[-1]
     day = dt.datetime.fromtimestamp(t, UTC).date()
     earlier, old = match(rows, t)

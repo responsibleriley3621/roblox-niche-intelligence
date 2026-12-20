@@ -46,3 +46,12 @@ class RadarTest(unittest.TestCase):
         rows = [(i*3600, {"1": 500 if i<24 else 1200}) for i in range(27)]
         out = report.render({"1":"Test"}, rows, [])
         self.assertIn("Too few distinct", out)
+
+    def test_queries_available_to_ideas_and_summary(self):
+        names = {str(i): f"Horror {i}" for i in range(3)}
+        rows = [(1, dict.fromkeys(names, 100)), (86401, dict.fromkeys(names, 200))]
+        query = dict(query="co op horror", at=86401, games={"55": ["New horror", 86]})
+        text = report.render(names, rows, iter([query]))
+        self.assertIn("Search also found 1", text)
+        self.assertIn("1 of 1 attempts", text)
+        self.assertIn("New horror", text)
