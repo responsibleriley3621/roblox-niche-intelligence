@@ -1,6 +1,7 @@
 """Build an offline dashboard beside this script. No dependencies or credentials."""
 import json
 import urllib.request
+import urllib.parse
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -18,7 +19,7 @@ def revision_reader():
 
 
 def download(name, sha):
-    with urllib.request.urlopen(BASE.format(revision=sha) + name, timeout=30) as r:
+    with urllib.request.urlopen(urllib.parse.urljoin(BASE.format(revision=sha), name), timeout=30) as r:
         return r.read().decode("utf8")
 
 
@@ -45,7 +46,10 @@ def refresh(read=None, dest=DEST):
     old, tail = tail.split("</script>", 1)
     if old and json.loads(old)["rows"][-1][0] > end:
         raise ValueError("Refusing older data")
-    payload = json.dumps(dict(places=meta["places"], rows=series, chart_places=meta.get("chart_places", [])), ensure_ascii=False,
+    watch = json.loads(read("../watchlist.json"))
+    if len(watch["games"]) != 91 or any(len(v)!=91 for _,v in watch["rows"]):
+        raise ValueError("Incomplete watchlist file")
+    payload = json.dumps(dict(watch=watch, places=meta["places"], rows=series, chart_places=meta.get("chart_places", [])), ensure_ascii=False,
                          separators=(",", ":")).replace("<", "\\u003c")
     tmp = dest.with_suffix(".tmp")
     tmp.write_text(head+tag+payload+"</script>"+tail, encoding="utf8")

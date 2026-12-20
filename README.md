@@ -16,6 +16,19 @@ Open [the workflow](https://github.com/responsibleriley3621/roblox-niche-intelli
 to see collection status. The design notes and DuckDB commands below describe
 the original research tools. The scheduled pipeline uses only Python 3.12.
 
+## Search watchlist
+
+Open the Search watchlist tab in Roblox-dashboard.html. The fixed group is
+the 91 root places found outside the Rolimons list in the first five searches
+on December 20, 2026. The initial titles and counts are from those searches.
+Resolved universe IDs are stored alongside root place IDs in data/watchlist.json.
+
+Each hourly run attempts two public game-detail requests with no retries.
+Only a matching root place and universe with a valid playing count is accepted.
+A missing count stays null. The watchlist keeps 30 days plus the original search.
+Two games also have older archived readings verified by both IDs. This optional step does not block collection, search or reports. Future search
+hits still appear in the daily report and do not automatically expand this group.
+
 ## How it runs
 
 Every hour at :07 UTC, subject to GitHub scheduling delays, the public repository

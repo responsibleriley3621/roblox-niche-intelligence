@@ -27,6 +27,11 @@ jobs:
       - name: Collect Rolimons
         run: python -m rbx.discovery
 
+      - name: Follow the original 91 search discoveries
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python -m rbx.watch
+
       - name: Search one rotating Roblox keyword
         continue-on-error: true
         timeout-minutes: 1
@@ -41,7 +46,7 @@ jobs:
         run: |
           git config user.name "roblox-collector"
           git config user.email "noreply@github.com"
-          git add data/rolimons
+          git add data/rolimons data/watchlist.json
           if [ -d data/search ]; then git add data/search; fi
           if [ -d reports ]; then git add reports; fi
           if git diff --staged --quiet; then exit 0; fi

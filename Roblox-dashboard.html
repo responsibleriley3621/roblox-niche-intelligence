@@ -9,9 +9,22 @@ article:first-child{background:#103b3a;border-color:#103b3a;color:white}article:
 select{max-width:100%}.note{padding:11px 15px;background:#fff6e4;border:1px solid #f2dfb3;border-radius:9px;color:#80561c;font-size:13px;margin:0 0 16px}.note:empty{display:none}
 td:nth-child(2){text-align:left;min-width:130px;font-size:12px;color:#496074;max-width:200px}td:first-child{min-width:210px;max-width:300px;width:29%;white-space:normal}td:first-child button{word-break:break-word}td svg{margin:auto 0 auto auto}.tag{font-size:11px;font-weight:600;display:inline-block;padding:4px 7px;border-radius:6px;background:#edf1f4;color:#576b7b}.tag.yes{background:#daf5ea;color:#00664d}.tag.new{background:#eceaff;color:#5447a2}.scroll{max-height:680px}th{position:sticky;top:0}dialog{max-height:85vh}dialog td:first-child{min-width:0;white-space:normal}dialog td:nth-child(2){text-align:right;min-width:0}.mini{max-height:225px;overflow:auto}dialog .mini th:nth-child(2){text-align:right}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}h1{font-size:33px}#window{font-weight:600}#read{font-size:13px}.eyebrow{color:#00735d;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}h2{margin:4px 0}#badge{color:#d6d7fc}
 @media(max-width:900px){.views{grid-template-columns:1fr}nav small#status{display:none!important}}@media(max-width:560px){.controls label{display:none}.controls select{width:100%;flex:auto!important}#badge,nav a{display:none!important}.pick{gap:7px}.pick b{font-size:13px}.pick .up{font-size:14px}article strong{font-size:24px}.tools select{flex:1 1 42%}.meter{display:none}h1{font-size:27px}.controls{width:100%}#window{flex:1}main{width:94%}dialog{padding:16px}}
+#switcher{display:flex;gap:6px;border-bottom:1px solid #dae1e7;margin-top:12px}#switcher button{border:none;border-radius:0;background:none;padding:12px;color:#516379}#switcher button[aria-pressed=true]{color:#00735d;border-bottom:3px solid #00735d}#watchFocus svg{width:100%;height:auto;display:block;margin-top:12px}#watchRows tr.active{background:#e8f6f3}#watchRows button{color:#086f64}#watchFocus details{margin:10px 0 0;padding:10px;border:none;box-shadow:none}#watchFocus .history{max-height:200px;overflow:auto}#watchFocus .history td{text-align:left;min-width:0;width:auto}#watchRows td:last-child{width:115px}.watchStats{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}.watchStats b{display:block;font-size:18px}.watchStats small{display:block}.watchStats span{min-width:80px}#watchFocus h2{font-size:21px;overflow-wrap:anywhere}#watch [hidden]{display:none}#watchRows td:nth-child(2){white-space:normal}@media(max-width:600px){#switcher button{font-size:12px;padding:9px}.watchStats{gap:10px}#watchPeriod{width:100%}#watchFocus .canvas{overflow-x:auto}#watchFocus svg{min-width:580px}}
+
 </style>
 <aside><nav><div class="row"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#67edbf" stroke-width="2"/><circle cx="17" cy="17" r="8" fill="none" stroke="#67edbf"/><path d="M17 17L28 6" stroke="#67edbf" stroke-width="2"/><circle cx="12" cy="21" r="3" fill="#67edbf"/></svg><strong>Roblox Research</strong><small id="badge"> / &nbsp; Rolimons discovery</small></div><div class="row"><small id="status" aria-live="polite">Offline snapshot</small><button id="refresh">↻ Refresh data</button><a href="https://github.com/responsibleriley3621/roblox-niche-intelligence/actions/workflows/collect.yml" target="_blank" rel="noopener">Runs ↗</a></div></nav></aside>
-<main><header><div><h1>Breakout radar</h1><p id="period"></p></div><div class="controls"><select id="pool" aria-label="Discovery scope"><option value="outside">Outside archived charts</option><option value="everyone" selected>All Rolimons games</option><option value="inside">On archived charts</option></select><label for="window">Compare with</label><select id="window"></select></div></header>
+<main><div id="switcher"><button id="marketTab" aria-pressed="true">Market overview</button><button id="watchTab" aria-pressed="false">Search watchlist · 91</button></div>
+<div id="watch" hidden>
+<header><div><h1>Search watchlist</h1><p id="watchStamp"></p></div><select id="watchPeriod" aria-label="Watchlist baseline"><option value="0">Since discovery</option><option value="6">6 hours ago</option><option value="24">24 hours ago</option><option value="168">7 days ago</option></select></header>
+<div id="watchCards" class="cards"></div>
+<section id="watchFocus"></section>
+<section style="margin:16px 0 30px"><div class="bar"><div><h2>The original 91 games</h2><p id="watchCount"></p></div><button id="watchExport">Export history ↓</button></div>
+<div class="row tools"><input id="watchQuery" type="search" placeholder="Search game or place ID" aria-label="Watchlist search"><select id="watchSource" aria-label="Original search keyword"><option value="">All search keywords</option></select><select id="watchSort" aria-label="Sort watchlist"><option value="gain">Biggest gain</option><option value="rate">Growth %</option><option value="now">Most players</option><option value="loss">Biggest drop</option><option value="missing">Missing first</option></select></div>
+<div class="scroll"><table><thead><tr><th>Game</th><th>Original search</th><th>Baseline</th><th>Latest pull</th><th>Gain</th><th>Growth</th><th>Trend</th></tr></thead><tbody id="watchRows"></tbody></table></div>
+<p>Choose a title to see its chart. The first count comes from Roblox search. Follow-ups use Roblox’s game API, even if the title drops out of search. Counts can refresh at different times. Short-term changes can be noisy.</p>
+<p>Missing counts are unknown. Time comparisons use the closest earlier reading within 90 minutes of the target. The archive keeps the original search and up to 30 days of follow-ups. Times are Eastern.</p></section>
+</div>
+<div id="market"><header><div><h1>Breakout radar</h1><p id="period"></p></div><div class="controls"><select id="pool" aria-label="Discovery scope"><option value="outside">Outside archived charts</option><option value="everyone" selected>All Rolimons games</option><option value="inside">On archived charts</option></select><label for="window">Compare with</label><select id="window"></select></div></header>
 <div class="note" id="warning" role="status"></div><div id="cards" class="cards"></div>
 <section style="margin-bottom:16px"><div class="bar"><div><div class="eyebrow">All Rolimons listings · unfiltered</div><h2>Most played in the sample</h2></div><div class="row"><button class="plain" id="rankAll">Full ranking ↓</button><a href="https://github.com/responsibleriley3621/roblox-niche-intelligence/blob/master/reports/latest.md" target="_blank" rel="noopener">Daily game ideas ↗</a></div></div><div id="overall"></div><p>These are sampled concurrent players. Breakouts below are a smaller group selected for growth.</p></section>
 <div class="views"><section><div class="eyebrow">Individual games</div><div class="bar"><h2>Breakout leaders</h2><button class="plain" id="showBreak">See all ↓</button></div><p>Started at 100+ players, doubled and reached 1,000+. Ranked by players gained.</p><div id="leaders"></div></section>
@@ -24,7 +37,7 @@ td:nth-child(2){text-align:left;min-width:130px;font-size:12px;color:#496074;max
 <p>Growth compares two observed counts. Missing values stay unknown. A zero baseline has no percentage. Early risers started at 20+ players, grew at least 50% and gained at least 100, excluding breakouts. New to list means absent at the baseline and no earlier appearance in the loaded window. It does not indicate a release date.</p>
 <p>Themes are keyword matches on the latest game title, excluding square-bracketed promotions. One game may match several. A niche qualifies with at least five matched titles starting at 100+ players, a median gain of at least 20%, at least three titles growing 25% or more, and a positive net player gain. These are screening thresholds. Theme growth does not measure market saturation.</p>
 <p>The dashboard prefers a baseline near 24 hours ago when available. It loads up to eight days. Click Refresh data to read GitHub for this session, or run Refresh-dashboard.py beside the file to save an updated offline copy. If a fetch fails, the existing snapshot stays available.</p></details>
-</main><dialog id="detail"></dialog><script id="dataset" type="application/json"></script><script>
+</div></main><dialog id="detail"></dialog><script id="dataset" type="application/json"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),fmt=n=>n==null?'—':n.toLocaleString('en-US'),sig=n=>n==null?'—':(n>0?'+':'')+fmt(n),pct=n=>n==null?'—':(n>0?'+':'')+n.toFixed(1)+'%',tone=n=>n>0?'up':n<0?'neg':'',esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const date=t=>new Date(t*1000).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),duration=s=>Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m';
@@ -33,6 +46,7 @@ const tags=name=>{let s=name.toLowerCase().replace(/\[[^\]]*\]/g,' ').replace(/\
 let chartSet,rows,places,latest,base,list,groups,emerging,filtered=[],sortKey='now',descending=true,page=0,repeat=false;const size=25;
 function load(d){
  if(!d.places.length||!d.rows.length||d.rows.at(-1)[1].length!==d.places.length||!d.places.every(p=>/^[0-9]+$/.test(p[0])&&typeof p[1]==='string')||d.rows.some(([t,a],i)=>!Number.isInteger(t)||(i&&t<=d.rows[i-1][0])||a.length>d.places.length||a.some(n=>n!=null&&(!Number.isInteger(n)||n<0))))throw Error('Invalid data');
+ loadWatch(d.watch);
  chartSet=new Set(d.chart_places||[]);rows=d.rows;places=d.places;latest=rows.at(-1);let prior=rows.at(-2);
  repeat=!!prior&&latest[1].length===prior[1].length&&latest[1].every((v,i)=>v===prior[1][i]);
  let opts=rows.slice(0,-1).reverse(),preferred=opts.filter(r=>Math.abs(latest[0]-r[0]-86400)<=5400).sort((a,b)=>Math.abs(latest[0]-a[0]-86400)-Math.abs(latest[0]-b[0]-86400))[0]||rows[0];
@@ -125,17 +139,85 @@ async function refresh(){
  let meta=JSON.parse(await read('index.json'));
  if(!meta.chart_places?.length)throw Error();
  if(latest&&meta.latest<latest[0])throw Error();
+ const watch=JSON.parse(await read('../watchlist.json'));
  if(!latest||meta.latest>latest[0]){
  let days=meta.days.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Date.parse(d)/1000+86400>=meta.latest-8*86400);
  let files=await Promise.all(days.map(d=>read(d+'.jsonl')));
  let readings=files.flatMap(s=>s.trim().split('\n').map(l=>JSON.parse(l))).filter(([t])=>t>=meta.latest-8*86400&&t<=meta.latest);
  if(readings.at(-1)?.[0]!==meta.latest)throw Error();
- load({places:meta.places,rows:readings,chart_places:meta.chart_places});select('all','',false)}
+ load({places:meta.places,rows:readings,chart_places:meta.chart_places,watch});select('all','',false)}else loadWatch(watch)
  $('status').textContent='GitHub checked · '+timeNow();button.textContent='✓ Up to date';
- }catch(e){$('status').textContent='Offline snapshot';$('warning').textContent='Could not refresh. Keeping saved data. Retry later or run Refresh-dashboard.py. '+$('warning').textContent.replace(/^Could not refresh.*?\.py\. /,'');if(!latest)$('warning').textContent='GitHub data unavailable. Run Refresh-dashboard.py beside this file, then reopen it.';button.textContent='Retry refresh'}
+ }catch(e){$('status').textContent='Offline snapshot';$('warning').textContent='Could not refresh. Keeping saved data. Retry later or run Refresh-dashboard.py. '+$('warning').textContent.replace(/^Could not refresh.*?\.py\. /,'');if(!latest)$('warning').textContent='GitHub data unavailable. Run Refresh-dashboard.py beside this file, then reopen it.';if(!$('watch').hidden)$('watchStamp').textContent='Refresh failed. Showing saved readings. '+$('watchStamp').textContent;button.textContent='Retry refresh'}
  finally{button.disabled=false;setTimeout(()=>button.textContent='↻ Refresh data',3200)}}
 const timeNow=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 $('refresh').onclick=refresh;
+let watchState,watchSelected,watchFiltered=[],watchGames=[];
+function watchTab(open){
+ $('watch').hidden=!open;$('market').hidden=open;
+ $('marketTab').setAttribute('aria-pressed',String(!open));$('watchTab').setAttribute('aria-pressed',String(open));
+ if(open&&!watchState)$('watchStamp').textContent='Watchlist not loaded. Refresh data to check GitHub.'}
+$('watchTab').onclick=()=>{location.hash='watchlist';watchTab(true)};
+$('marketTab').onclick=()=>{location.hash='market-view';watchTab(false)};
+window.addEventListener('hashchange',()=>watchTab(location.hash==='#watchlist'));
+watchTab(location.hash==='#watchlist');
+function loadWatch(w){
+ if(!w||!w.games?.length||!w.games.every(g=>/^\d+$/.test(g.place)&&Number.isInteger(g.at)&&Number.isInteger(g.initial))||!w.rows.every(([at,ns])=>Number.isInteger(at)&&ns.length===w.games.length&&ns.every(n=>n==null||Number.isInteger(n)&&n>=0)))return;
+ watchState=w;
+ let old=$('watchSource').value;
+ $('watchSource').innerHTML='<option value="">All search keywords</option>'+[...new Set(w.games.map(g=>g.query))].sort().map(q=>'<option>'+esc(q)+'</option>').join('');
+ $('watchSource').value=old||'';watchCalc()}
+function watchCalc(){
+ if(!watchState)return;
+ const {games,rows}=watchState,end=rows.at(-1)?.[0],hours=+$('watchPeriod').value;
+ watchGames=games.map((g,i)=>{
+ let points=[...(g.prior||[]),[g.at,g.initial],...rows.map(([t,ns])=>[t,ns[i]])],valid=points.filter(([t,n])=>n!=null);
+ let now=rows.at(-1)?.[1][i]??null,target=end-hours*3600;
+ let base=hours?valid.filter(([t])=>t<end&&Math.abs(t-target)<=5400).sort((a,b)=>Math.abs(a[0]-target)-Math.abs(b[0]-target))[0]:[g.at,g.initial];
+ let first=base?.[1]??null,gain=first!=null&&now!=null?now-first:null,rate=first&&gain!=null?100*gain/first:null;
+ return {...g,points,valid,now,first,gain,rate,bt:base?.[0],peak:Math.max(...valid.map(r=>r[1]))}});
+ let count=watchGames.filter(g=>g.now!=null).length,comp=watchGames.filter(g=>g.gain!=null),up=comp.filter(g=>g.gain>0),leader=up.slice().sort((a,b)=>b.gain-a.gain)[0];
+ $('watchStamp').textContent=end?'Last check · '+date(end)+' ET · '+duration(end-Math.min(...games.map(g=>g.at)))+' since first discovery':'Waiting for the first follow-up';
+ const box=(label,n,note)=>'<article><span>'+label+'</span><strong>'+n+'</strong><small>'+esc(note)+'</small></article>';
+ $('watchCards').innerHTML=box('Latest counts',count+' / '+games.length,'Games with valid readings')+box('Growing',comp.length?up.length:'—',comp.length+' comparable games')+box('Largest gain',leader?sig(leader.gain):'—',leader?.name||'No measured increase')+box('Follow-up runs',rows.length,'In the last 30 days');
+ watchFilter()}
+function trend(g,mini=false){
+ let points=g.points,W=mini?104:980,H=mini?32:196,L=mini?4:68,R=W-(mini?4:52),B=H-(mini?4:33),T=mini?4:19;
+ let t0=points[0][0],t1=points.at(-1)[0],spread=t1-t0||1;
+ let n=g.valid.map(v=>v[1]),pad=Math.max(1,Math.ceil((g.peak-Math.min(...n))*.15)),lo=Math.max(0,Math.min(...n)-pad),hi=g.peak+pad;
+ let x=t=>L+(R-L)*(t-t0)/spread,y=v=>B-(B-T)*(v-lo)/(hi-lo);
+ let str='<svg role="img" aria-label="Player history for '+esc(g.name)+'" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-size="13" fill="#55677b">';
+ if(!mini){
+ for(let v of [...new Set([hi,Math.round((lo+hi)/2),lo])])str+='<path stroke="#e0e8ee" d="M'+L+' '+y(v)+'H'+R+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v)+'</text>';
+ for(let k=0;k<=4;k++){let t=t0+spread*k/4;str+='<text x="'+x(t)+'" y="'+(H-6)+'" text-anchor="'+(k===0?'start':k===4?'end':'middle')+'">'+date(t)+'</text>'}}
+ let path='',prev=null,circles='';
+ for(let [t,v] of points){
+ if(v==null){prev=null;continue}
+ path+=(prev!=null&&t-prev<=10800?'L':'M')+x(t)+' '+y(v)+' ';prev=t;
+ circles+='<circle cx="'+x(t)+'" cy="'+y(v)+'" r="'+(mini?1.6:points.length>60?2.5:4)+'" fill="'+(t<g.at?'#a9670e':t===g.at?'#7854b9':'#007f71')+'"><title>'+date(t)+' ET · '+fmt(v)+' players</title></circle>'}
+ return str+'<path d="'+path+'" fill="none" stroke="#00836e" stroke-width="'+(mini?1.6:2.7)+'" stroke-linejoin="round"/>'+circles+'</svg>'}
+function watchFilter(){
+ let q=$('watchQuery').value.toLowerCase().trim(),kw=$('watchSource').value,k=$('watchSort').value||'gain';
+ watchFiltered=watchGames.filter(g=>(!kw||kw===g.query)&&(g.name.toLowerCase().includes(q)||g.place.includes(q)));
+ watchFiltered.sort((a,b)=>{if(k==='missing')return Number(b.now==null)-Number(a.now==null);let v=k==='loss'?'gain':k;if(a[v]==null||b[v]==null)return Number(a[v]==null)-Number(b[v]==null);return (k==='loss'?1:-1)*(b[v]-a[v])});
+ if(!watchFiltered.some(g=>g.place===watchSelected))watchSelected=watchFiltered[0]?.place;
+ $('watchCount').textContent=watchFiltered.length+' matches · Select a game to view its full history above.';
+ $('watchExport').disabled=!watchFiltered.length;
+ $('watchRows').innerHTML=watchFiltered.map(g=>'<tr data-place="'+g.place+'"><td><button data-pick="'+g.place+'">'+esc(g.name)+'</button></td><td>'+esc(g.query)+'</td><td>'+fmt(g.first)+'</td><td><b>'+fmt(g.now)+'</b></td><td class="'+tone(g.gain)+'">'+sig(g.gain)+'</td><td class="'+tone(g.rate)+'">'+pct(g.rate)+'</td><td>'+trend(g,true)+'</td></tr>').join('')||'<tr><td colspan="7">No matches.</td></tr>';
+ watchFocus()}
+function watchFocus(){
+ let g=watchFiltered.find(g=>g.place===watchSelected);
+ for(let r of $('watchRows').children)r.classList.toggle('active',r.dataset.place===watchSelected);
+ if(!g){$('watchFocus').innerHTML='Choose a different search or keyword.';return}
+ let stat=(label,n)=>'<span><small>'+label+'</small><b>'+n+'</b></span>';
+ $('watchFocus').innerHTML='<div class="bar"><div><div class="eyebrow">'+esc(g.query)+'</div><h2>'+esc(g.name)+'</h2></div><a target="_blank" rel="noopener" href="https://www.roblox.com/games/'+g.place+'">Open game ↗</a></div><div class="watchStats">'+stat('Baseline',fmt(g.first))+stat('Latest pull',fmt(g.now))+stat('Player gain',sig(g.gain))+stat('Growth',pct(g.rate))+stat('Peak observed',fmt(g.peak))+'</div><div class="canvas">'+trend(g)+'</div><p>Amber · earlier archive where available. Purple · first search. Green · Roblox follow-ups. '+(g.bt?'Baseline '+date(g.bt)+' ET.':'No reading near the selected baseline.')+(g.now==null?' Last valid count '+fmt(g.valid.at(-1)[1])+' on '+date(g.valid.at(-1)[0])+' ET.':'')+'</p><details><summary>All readings ('+g.points.length+')</summary><div class="history"><table><tbody>'+g.points.slice().reverse().map(([t,n])=>'<tr><td>'+date(t)+'</td><td>'+fmt(n)+'</td><td>'+(t<g.at?'Archive':t===g.at?'Search':'Follow-up')+'</td></tr>').join('')+'</tbody></table></div></details>'}
+$('watchRows').onclick=e=>{let row=e.target.closest('[data-place]');if(row){watchSelected=row.dataset.place;watchFocus();$('watchFocus').scrollIntoView({block:'start'})}};
+$('watchPeriod').onchange=watchCalc;
+for(let k of ['watchQuery','watchSource','watchSort'])$(k).oninput=watchFilter;
+$('watchExport').onclick=()=>{
+ let lines=['Place ID,Game,Query,UTC,Source,Players'];
+ for(let g of watchFiltered)for(let [t,n] of g.points)lines.push([g.place,g.name,g.query,new Date(t*1000).toISOString(),t<g.at?'Archive':t===g.at?'Search':'Follow-up',n].map(v=>'"'+(/^\s*[=+@-]/.test(String(v))?"'":'')+String(v??'').replaceAll('"','""')+'"').join(','));
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Search-watchlist.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+
 const saved=$('dataset').textContent;
 if(saved)load(JSON.parse(saved));else refresh();
 </script></html>
