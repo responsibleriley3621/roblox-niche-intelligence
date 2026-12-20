@@ -49,6 +49,10 @@ def refresh(read=None, dest=DEST):
     watch = json.loads(read("../watchlist.json"))
     if len(watch["games"]) != 91 or any(len(v)!=91 for _,v in watch["rows"]):
         raise ValueError("Incomplete watchlist file")
+    trials = watch.get("trials", [])
+    if sum("ended" not in g for g in trials) > 9 or any(
+            not isinstance(g.get("readings"), list) for g in trials):
+        raise ValueError("Invalid rotating trials")
     payload = json.dumps(dict(watch=watch, places=meta["places"], rows=series, chart_places=meta.get("chart_places", [])), ensure_ascii=False,
                          separators=(",", ":")).replace("<", "\\u003c")
     tmp = dest.with_suffix(".tmp")

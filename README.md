@@ -23,11 +23,26 @@ the 91 root places found outside the Rolimons list in the first five searches
 on December 20, 2026. The initial titles and counts are from those searches.
 Resolved universe IDs are stored alongside root place IDs in data/watchlist.json.
 
-Each hourly run attempts two public game-detail requests with no retries.
-Only a matching root place and universe with a valid playing count is accepted.
-A missing count stays null. The watchlist keeps 30 days plus the original search.
-Two games also have older archived readings verified by both IDs. This optional step does not block collection, search or reports. Future search
-hits still appear in the daily report and do not automatically expand this group.
+Each hourly run searches first, then attempts two game-detail batches of up to
+50 with no retries. A missing or mismatched result stays null. The 91 pinned
+games retain their search baselines and 30 days of hourly history. Two also
+have earlier verified archive readings.
+
+### Nine rotating places
+
+The other nine slots take previously untried, unsponsored keyword hits from
+the last 72 hours, excluding current Rolimons listings and pinned games.
+Search provides both IDs, so no extra lookup is needed. Selection favors
+20–999 concurrent players, then other active games, then idle games. Within
+each group it spreads slots across keywords and prefers recent results.
+If there are too few eligible games the remaining slots wait for new hits.
+
+Each trial stays for 24 hours from admission, even if it disappears from
+search. At the next run after expiry it moves to Completed for 30 days.
+The search count is a baseline, not necessarily the trial's first hour.
+Each game owns its readings. The compact tested-ID map prevents repeats
+after the readings age out. The three watchlist views support CSV export.
+The optional watchlist step does not block collection or daily reports.
 
 ## How it runs
 
@@ -116,7 +131,7 @@ GROUP BY 1 HAVING count(*) >= 4 ORDER BY ccu DESC;
 ```
 
 `top_game_pct` is the useful column: Turn-based RPG showed **98%** of its concurrent
-players in a single game, while Sports showed 18% — same genre list, completely
+players in a single game, while Sports showed 18% â€” same genre list, completely
 different prospect for a new entrant.
 
 ## Two things that will bite you
@@ -145,5 +160,5 @@ Both remain in your local `roblox.duckdb` for analysis. They are simply never pu
 
 Game *names* are published: they are titles of works and essential to niche matching.
 
-The statistics themselves are facts and not copyrightable (*Feist*). DESIGN.md §3a has
+The statistics themselves are facts and not copyrightable (*Feist*). DESIGN.md Â§3a has
 the legal detail. Not legal advice.

@@ -42,8 +42,15 @@ def capture(root=ROOT, client=None):
     q = choose(recent(now, root))
     client = client or Client(retries=0, timeout=10)
     games = {}
+    universes = {}
     try:
-        games = clean(client.search(q, max_pages=1)[0])
+        items = client.search(q, max_pages=1)[0]
+        games = clean(items)
+        # Retain the ID supplied by search. No per-place lookup is needed.
+        for item in items:
+            pid, uid = str(item.get("rootPlaceId")), item.get("universeId")
+            if pid in games and not item.get("isSponsored") and type(uid) is int and uid > 0:
+                universes.setdefault(pid, str(uid))
         status = "ok" if games else "empty"
     except (OSError, http.client.HTTPException, ValueError, RuntimeError, KeyError,
             TypeError, AttributeError) as exc:
@@ -51,7 +58,7 @@ def capture(root=ROOT, client=None):
         status = code.group() if code else type(exc).__name__
     if not games:
         print(f"::warning::Search unavailable ({status}). Rolimons and reports continue.")
-    row = dict(at=int(now.timestamp()), query=q, status=status, games=games)
+    row = dict(at=int(now.timestamp()), query=q, status=status, games=games, universes=universes)
     root.mkdir(exist_ok=True, parents=True)
     with (root / (now.date().isoformat() + ".jsonl")).open("a", encoding="utf8", newline="\n") as f:
         f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
