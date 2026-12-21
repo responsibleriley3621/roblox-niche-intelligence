@@ -31,49 +31,63 @@ def listed(root):
 
 
 def rotate(state, searches, coverage, at):
-    """Give each new place a day. Never transfer counts between occupants."""
+    """Reserve each trial slot for a different keyword, independent of the pins."""
     trials = state.setdefault("trials", [])
     tested = state.setdefault("tested", {})
+    occupied = set()
+    last_start = {}
     for g in trials:
         tested[g["place"]] = g["universe"]
-        if "ended" not in g and at >= g["started"] + DAY:
+        q = g["query"]
+        last_start[q] = max(last_start.get(q, 0), g["started"])
+        if "ended" in g:
+            continue
+        if at >= g["started"] + DAY:
             g["ended"] = at
+        elif q in occupied:
+            # Keep the first trial from the old single-keyword group and
+            # archive the others without discarding any of their readings.
+            g.update(ended=at, end_reason="duplicate_keyword")
+        else:
+            occupied.add(q)
     trials[:] = [g for g in trials if g.get("ended", at) >= at-30*DAY]
-    active = [g for g in trials if "ended" not in g]
-    if len(active) >= SLOTS:
+    if len(occupied) >= SLOTS:
         return
     blocked = set(coverage) | set(tested) | {g["place"] for g in state["games"]}
     used = set(tested.values()) | {g["universe"] for g in state["games"]}
-    # Older search files lack universe IDs and cannot safely seed trials.
+    # A game can appear in several searches. Preserve its latest observation
+    # per phrase until selection, but only admit a place or universe once.
     pool = {}
     for row in searches:
-        if not at-3*DAY <= row["at"] <= at:
+        q = row["query"]
+        if q in occupied or not at-3*DAY <= row["at"] <= at:
             continue
         for pid, uid in row.get("universes", {}).items():
             if (pid in blocked or uid in used or pid not in row["games"]
                     or not pid.isdigit() or not uid.isdigit() or min(int(pid), int(uid)) < 1):
                 continue
             name, n = row["games"][pid]
-            if pid not in pool or row["at"] > pool[pid]["at"]:
-                pool[pid] = dict(place=pid, universe=uid, name=name, query=row["query"],
+            key = (q, pid)
+            if key not in pool or row["at"] > pool[key]["at"]:
+                pool[key] = dict(place=pid, universe=uid, name=name, query=q,
                                  at=row["at"], initial=n)
-    # Prefer mid-sized games, then other active results. Spread each tier over
-    # the available phrases before taking several titles from the same search.
-    while pool and len(active) < SLOTS:
-        def priority(g):
-            n = g["initial"]
-            return (0 if 20 <= n < 1000 else 1 if n else 2,
-                    sum(a["query"] == g["query"] for a in active),
-                    -g["at"], -n, g["place"])
-        pick = min(pool.values(), key=priority)
-        del pool[pick["place"]]
-        if pick["universe"] in used:
+
+    def priority(g):
+        n = g["initial"]
+        return (0 if 20 <= n < 1000 else 1 if n else 2,
+                last_start.get(g["query"], 0), -g["at"], -n, g["place"])
+
+    for pick in sorted(pool.values(), key=priority):
+        if len(occupied) == SLOTS:
+            break
+        if (pick["query"] in occupied or pick["place"] in blocked
+                or pick["universe"] in used):
             continue
+        occupied.add(pick["query"])
+        blocked.add(pick["place"])
         used.add(pick["universe"])
         tested[pick["place"]] = pick["universe"]
-        trial = dict(pick, started=at, readings=[])
-        active.append(trial)
-        trials.append(trial)
+        trials.append(dict(pick, started=at, readings=[]))
 
 
 def sample(state, client, at):
@@ -83,7 +97,8 @@ def sample(state, client, at):
     games = pinned + active
     lookup = {int(g["universe"]): i for i, g in enumerate(games)}
     if (len(lookup) != len(games) or len(games) > 2*GAMES_BATCH or len(active) > SLOTS
-            or len({g["place"] for g in games}) != len(games)):
+            or len({g["place"] for g in games}) != len(games)
+            or len({g["query"] for g in active}) != len(active)):
         raise ValueError("Unexpected watchlist size or duplicate identity")
     counts = [None] * len(games)
     ids = list(lookup)
@@ -126,7 +141,9 @@ def main():
     finally:
         client.close()
     save(state)
-    active = sum("ended" not in g for g in state["trials"])
+    queries = [g["query"] for g in state["trials"] if "ended" not in g]
+    active = len(queries)
+    print(f"Trial keywords ({active}/{SLOTS}): " + ", ".join(queries))
     print(f"Watchlist: {valid}/{PINNED+active} player counts, {client.requests} requests "
           f"({PINNED} pinned, {active} trials)")
     if valid < PINNED+active:

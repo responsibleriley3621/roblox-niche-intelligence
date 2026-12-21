@@ -9,7 +9,8 @@ from .api import Client
 
 QUERIES = ("co op horror", "bus simulator", "tower defense", "find the",
            "survival crafting", "physics sandbox", "escape obby", "shop tycoon",
-           "fishing", "football", "school roleplay", "build a boat")
+           "fishing", "football", "school roleplay", "build a boat",
+           "kart racing", "rhythm game", "pet collecting", "dungeon crawler")
 ROOT = Path("data/search")
 
 

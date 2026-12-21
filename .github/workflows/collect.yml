@@ -32,7 +32,7 @@ jobs:
         timeout-minutes: 1
         run: python -m rbx.keywords
 
-      - name: Follow 91 pinned games and up to 9 rotating trials
+      - name: Follow 91 pinned games and one trial per keyword across up to 9 keywords
         continue-on-error: true
         timeout-minutes: 1
         run: python -m rbx.watch

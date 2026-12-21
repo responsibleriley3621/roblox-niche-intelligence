@@ -32,13 +32,16 @@ have earlier verified archive readings.
 
 The other nine slots take previously untried, unsponsored keyword hits from
 the last 72 hours, excluding current Rolimons listings and pinned games.
-Search provides both IDs, so no extra lookup is needed. Selection favors
-20–999 concurrent players, then other active games, then idle games. Within
-each group it spreads slots across keywords and prefers recent results.
-If there are too few eligible games the remaining slots wait for new hits.
+Each active trial must come from a different search phrase. A spare slot
+waits for a new phrase if fewer than nine have eligible games. Pinned
+games do not count against this limit. Search provides both IDs, so no
+extra lookup is needed. Selection favors 20–999 concurrent players, then
+other active games, then idle games. Within each group it favors keywords
+that have waited longest for a trial, followed by recent search results.
 
-Each trial stays for 24 hours from admission, even if it disappears from
-search. At the next run after expiry it moves to Completed for 30 days.
+The first rotation under this rule archived duplicate keyword trials early
+and kept their readings. New trials run for 24 hours even if they leave
+search. At the next run after expiry they move to Completed for 30 days.
 The search count is a baseline, not necessarily the trial's first hour.
 Each game owns its readings. The compact tested-ID map prevents repeats
 after the readings age out. The three watchlist views support CSV export.
