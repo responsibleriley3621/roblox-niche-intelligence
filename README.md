@@ -18,13 +18,18 @@ the original research tools. The scheduled pipeline uses only Python 3.12.
 
 ## Search watchlist
 
+The dashboard opens at 10+ current players. The shared Minimum players
+control filters the market, niche comparisons, watchlist and CSV exports.
+Select Any size to inspect quiet games and missing follow-ups. Collection
+and saved history remain independent of this display filter.
+
 Open the Search watchlist tab in Roblox-dashboard.html. The fixed group is
 the 91 root places found outside the Rolimons list in the first five searches
 on December 20, 2026. The initial titles and counts are from those searches.
 Resolved universe IDs are stored alongside root place IDs in data/watchlist.json.
 
-Each hourly run searches first, then attempts two game-detail batches of up to
-50 with no retries. A missing or mismatched result stays null. The 91 pinned
+After the keyword search, the first two Roblox game-detail requests cover
+the pins and trials in batches of up to 50 with no retries. A missing or mismatched result stays null. The 91 pinned
 games retain their search baselines and 30 days of hourly history. Two also
 have earlier verified archive readings.
 
@@ -44,8 +49,30 @@ and kept their readings. New trials run for 24 hours even if they leave
 search. At the next run after expiry they move to Completed for 30 days.
 The search count is a baseline, not necessarily the trial's first hour.
 Each game owns its readings. The compact tested-ID map prevents repeats
-after the readings age out. The three watchlist views support CSV export.
+after the readings age out. All watchlist views support CSV export.
 The optional watchlist step does not block collection or daily reports.
+
+### Rotating 50
+
+A separate third Roblox game-detail request checks up to 50 more places
+outside the current Rolimons list. The candidates come from the past 72
+hours of search results. They need a valid universe ID and at least 10
+players at the most recent known check or search. Pins and games already
+used for trials are excluded. Each batch takes unmeasured games first,
+then those checked least recently. Games with the same last check are
+spread across keywords, with larger audiences first within each keyword.
+
+The dashboard opens this group on the latest batch. Use the time menu to
+see distinct games checked over the past 24 hours, 7 days or 30 days.
+Readings belong to individual games, including gaps between visits. Date
+ranges use the latest collector run as their endpoint. A quiet game can
+return after a new qualifying search. A throttle stops further requests
+for the run and leaves missing counts blank. Valid earlier batches survive.
+
+There are at most five scheduled API calls per normal run (Rolimons, one
+keyword search and three game-detail batches). At 24 complete runs per day
+the extra batch provides 1,200 checks. The number of distinct games depends
+on search results, repeat checks, rate limits and scheduling delays.
 
 ## How it runs
 
@@ -53,7 +80,7 @@ Every hour at :07 UTC, subject to GitHub scheduling delays, the public repositor
 uses a standard Linux runner. No AI credits, hosting subscriptions or API keys.
 
 1. Save the public [Rolimons list](https://api.rolimons.com/games/v1/gamelist).
-2. Search one rotating phrase from [keywords.py](rbx/keywords.py), oldest attempt
+2. Search one of 48 rotating phrases from [keywords.py](rbx/keywords.py), oldest attempt
    first. Only the first page of unsponsored results is saved, in data/search.
    Missing or throttled searches are recorded and do not block the report.
 3. The first successful capture each UTC day creates a dated report and updates

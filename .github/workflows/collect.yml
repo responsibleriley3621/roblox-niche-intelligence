@@ -27,14 +27,14 @@ jobs:
       - name: Collect Rolimons
         run: python -m rbx.discovery
 
-      - name: Search one rotating Roblox keyword
+      - name: Search one of 48 rotating Roblox keywords
         continue-on-error: true
         timeout-minutes: 1
         run: python -m rbx.keywords
 
-      - name: Follow 91 pinned games and one trial per keyword across up to 9 keywords
+      - name: Check 91 pinned games, 9 keyword trials and up to 50 rotating discoveries
         continue-on-error: true
-        timeout-minutes: 1
+        timeout-minutes: 2
         run: python -m rbx.watch
 
       - name: Generate the first report of the UTC day

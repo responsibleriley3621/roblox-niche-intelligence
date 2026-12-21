@@ -53,6 +53,14 @@ def refresh(read=None, dest=DEST):
     if sum("ended" not in g for g in trials) > 9 or any(
             not isinstance(g.get("readings"), list) for g in trials):
         raise ValueError("Invalid rotating trials")
+    rotating = watch.get("rotation", [])
+    if (len({g["place"] for g in rotating}) != len(rotating)
+            or any(not g.get("readings") or any(
+                type(t) is not int or t < g["at"] or (i and t <= g["readings"][i-1][0])
+                or (n is not None and (type(n) is not int or n < 0))
+                for i, (t, n) in enumerate(g["readings"])) for g in rotating)
+            or sum(g["readings"][-1][0] == watch["rows"][-1][0] for g in rotating) > 50):
+        raise ValueError("Invalid rotation history")
     payload = json.dumps(dict(watch=watch, places=meta["places"], rows=series, chart_places=meta.get("chart_places", [])), ensure_ascii=False,
                          separators=(",", ":")).replace("<", "\\u003c")
     tmp = dest.with_suffix(".tmp")

@@ -18,31 +18,41 @@ td:nth-child(2){text-align:left;min-width:130px;font-size:12px;color:#496074;max
 #watchGroups button[aria-pressed=true] b{color:#80efce}
 #watchFocus h2{margin-top:4px}
 @media(max-width:600px){#watchGroups button{padding:8px;font-size:12px}#watchGroups b{margin-left:4px}}
+#switcher{flex-wrap:wrap;align-items:center}
+#minLabel{display:flex;align-items:center;gap:8px;margin-left:auto;color:#516379;font-size:13px}
+#threshold{font-weight:600;color:#103b3a}
+#rotationRange{margin-left:auto}
+#watchPages[hidden]{display:none}
+@media(max-width:640px){#minLabel{width:100%;padding:6px 0 10px;justify-content:space-between}#rotationRange{width:100%}}
 </style>
 <aside><nav><div class="row"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#67edbf" stroke-width="2"/><circle cx="17" cy="17" r="8" fill="none" stroke="#67edbf"/><path d="M17 17L28 6" stroke="#67edbf" stroke-width="2"/><circle cx="12" cy="21" r="3" fill="#67edbf"/></svg><strong>Roblox Research</strong><small id="badge"> / &nbsp; Rolimons discovery</small></div><div class="row"><small id="status" aria-live="polite">Offline snapshot</small><button id="refresh">↻ Refresh data</button><a href="https://github.com/responsibleriley3621/roblox-niche-intelligence/actions/workflows/collect.yml" target="_blank" rel="noopener">Runs ↗</a></div></nav></aside>
-<main><div id="switcher"><button id="marketTab" aria-pressed="true">Market overview</button><button id="watchTab" aria-pressed="false">Search watchlist</button></div>
+<main><div id="switcher"><button id="marketTab" aria-pressed="true">Market overview</button><button id="watchTab" aria-pressed="false">Search watchlist</button><label id="minLabel">Minimum players <select id="threshold" aria-label="Minimum players"><option value="0">Any size</option><option value="10" selected>10+ players</option><option value="100">100+ players</option><option value="1000">1,000+ players</option><option value="10000">10,000+ players</option></select></label></div>
 <div id="watch" hidden>
 <header><div><h1>Search watchlist</h1><p id="watchStamp"></p></div><select id="watchPeriod" aria-label="Watchlist baseline"><option value="0">Since discovery</option><option value="6">6 hours ago</option><option value="24">24 hours ago</option><option value="168">7 days ago</option></select></header>
 <div id="watchGroups" role="group" aria-label="Watchlist group">
 <button id="pinnedTab" aria-pressed="true">Pinned <b id="pinN">91</b></button>
 <button id="trialsTab" aria-pressed="false">Active trials <b id="trialN">0</b></button>
+<button id="rotationTab" aria-pressed="false">Rotating 50 <b id="rotationN">0</b></button>
 <button id="completedTab" aria-pressed="false">Completed <b id="doneN">0</b></button>
+<select hidden id="rotationRange" aria-label="Rotating games checked during"><option value="0">Latest batch</option><option value="24">Past 24 hours</option><option value="168">Past 7 days</option><option value="720">Past 30 days</option></select>
 </div>
 <div id="watchCards" class="cards"></div>
 <section id="watchFocus"></section>
 <section style="margin:16px 0 30px"><div class="bar"><div><h2 id="watchHeading">The original 91 games</h2><p id="watchCount"></p></div><button id="watchExport">Export history ↓</button></div>
 <div class="row tools"><input id="watchQuery" type="search" placeholder="Search game or place ID" aria-label="Watchlist search"><select id="watchSource" aria-label="Original search keyword"><option value="">All search keywords</option></select><select id="watchSort" aria-label="Sort watchlist"><option value="gain">Biggest gain</option><option value="rate">Growth %</option><option value="now">Most players</option><option value="loss">Biggest drop</option><option value="missing">Missing first</option></select></div>
 <div class="scroll"><table><thead><tr><th>Game</th><th>Original search</th><th>Baseline</th><th id="watchLatest">Latest pull</th><th>Gain</th><th>Growth</th><th>Trend</th></tr></thead><tbody id="watchRows"></tbody></table></div>
+<footer id="watchPages" hidden><span id="watchPageText"></span><div class="row"><button id="watchPrev">Previous</button><button id="watchNext">Next</button></div></footer>
 <p>Choose a title to see its chart. The first count comes from Roblox search. Follow-ups use Roblox’s game API, even if the title drops out of search. Counts can refresh at different times. Short-term changes can be noisy.</p>
-<p>Missing counts are unknown. Time comparisons use the closest earlier reading within 90 minutes of the target. The 91 pinned games keep 30 days of readings plus their search baseline. Up to nine other games rotate after 24 hours, one per search keyword. Completed trials stay here for 30 days, with comparisons relative to each game’s last trial check. Times are Eastern.</p></section>
+<p>Select Any size to include quiet games and missing counts. Missing counts are unknown. Time comparisons use the closest earlier reading within 90 minutes of the target. The 91 pinned games keep 30 days of readings plus their search baseline. Up to nine other games rotate after 24 hours, one per search keyword. Completed trials stay here for 30 days, with comparisons relative to each game’s last trial check. Times are Eastern.</p>
+<p>Rotating 50 checks up to 50 other games each run. Wider date ranges show one row per game at its most recent check, which can be earlier than the dashboard update. Each chart shows its available follow-ups from the past 30 days.</p></section>
 </div>
 <div id="market"><header><div><h1>Breakout radar</h1><p id="period"></p></div><div class="controls"><select id="pool" aria-label="Discovery scope"><option value="outside">Outside archived charts</option><option value="everyone" selected>All Rolimons games</option><option value="inside">On archived charts</option></select><label for="window">Compare with</label><select id="window"></select></div></header>
 <div class="note" id="warning" role="status"></div><div id="cards" class="cards"></div>
-<section style="margin-bottom:16px"><div class="bar"><div><div class="eyebrow">All Rolimons listings · unfiltered</div><h2>Most played in the sample</h2></div><div class="row"><button class="plain" id="rankAll">Full ranking ↓</button><a href="https://github.com/responsibleriley3621/roblox-niche-intelligence/blob/master/reports/latest.md" target="_blank" rel="noopener">Daily game ideas ↗</a></div></div><div id="overall"></div><p>These are sampled concurrent players. Breakouts below are a smaller group selected for growth.</p></section>
+<section style="margin-bottom:16px"><div class="bar"><div><div class="eyebrow">Rolimons · all charts</div><h2>Most played in the sample</h2></div><div class="row"><button class="plain" id="rankAll">Full ranking ↓</button><a href="https://github.com/responsibleriley3621/roblox-niche-intelligence/blob/master/reports/latest.md" target="_blank" rel="noopener">Daily game ideas ↗</a></div></div><div id="overall"></div><p>These are sampled concurrent players. Breakouts below are a smaller group selected for growth. <button class="plain" id="rotationLink">View rotating discoveries ↗</button></p></section>
 <div class="views"><section><div class="eyebrow">Individual games</div><div class="bar"><h2>Breakout leaders</h2><button class="plain" id="showBreak">See all ↓</button></div><p>Started at 100+ players, doubled and reached 1,000+. Ranked by players gained.</p><div id="leaders"></div></section>
 <section><div class="eyebrow" style="color:#5b4db2">Title patterns</div><div class="bar"><h2>Emerging niches</h2><button id="showNiche" class="plain">See all ↓</button></div><p>Median growth across games starting at 100+. Select a theme to inspect its games.</p><div id="niches"></div></section></div>
 <section id="explore"><div class="bar"><div><h2>Discovery explorer</h2><p id="count"></p></div><button id="down">Export filtered CSV ↓</button></div>
-<div class="row tools"><input type="search" id="q" placeholder="Search games or place ID" aria-label="Search"><select id="mode" aria-label="View"><option value="break">Breakouts</option><option value="early">Early risers</option><option value="fresh">New to list</option><option value="revived">From zero</option><option value="all" selected>All listings</option><option value="matched">Baseline 100+</option><option value="themes">All niches</option></select><select id="theme" aria-label="Title pattern"></select><select id="threshold" aria-label="Minimum players"><option value="0">Any size</option><option value="100">100+ players</option><option value="1000">1,000+ players</option><option value="10000">10,000+ players</option></select><button id="clear">Clear</button></div>
+<div class="row tools"><input type="search" id="q" placeholder="Search games or place ID" aria-label="Search"><select id="mode" aria-label="View"><option value="break">Breakouts</option><option value="early">Early risers</option><option value="fresh">New to list</option><option value="revived">From zero</option><option value="all" selected>All listings</option><option value="matched">Baseline 100+</option><option value="themes">All niches</option></select><select id="theme" aria-label="Title pattern"></select><button id="clear">Clear</button></div>
 <div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div><footer><span id="paging"></span><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div></footer></section>
 <details><summary>How to read these signals &amp; refresh the data</summary>
 <p id="coverage"></p><p>Counts are concurrent players from the <a href="https://www.rolimons.com/games" target="_blank" rel="noopener">Rolimons</a> sample. This list covers only part of Roblox. Retrieval times are Eastern. Counts can lag, and events or time of day can cause spikes. The hourly GitHub schedule may skip or delay runs. Keyword results are listed separately in the daily report.</p>
@@ -70,11 +80,11 @@ function calculate(){
  base=rows.find(x=>x[0]===+$('window').value)||rows[0];
  $('period').textContent=date(base[0])+' → '+date(latest[0])+' ET · '+duration(latest[0]-base[0])+' apart';
  $('warning').textContent=[repeat?'The last two pulls returned identical counts. They may reflect the same source update.':'',rows.length<6?'Early sample. Treat increases as leads to check again.':''].filter(Boolean).join(' ');
- $('coverage').textContent=rows.length+' snapshots from '+date(rows[0][0])+' to '+date(latest[0])+' ET. Only places present in the latest list appear here. The default covers the full Rolimons sample. Chart filters use an archived list from December 2026. An unmatched place may still be on a Roblox chart.';
+ $('coverage').textContent=rows.length+' snapshots from '+date(rows[0][0])+' to '+date(latest[0])+' ET. Only places present in the latest list appear here. The minimum applies to the latest count, including for niche membership. Select Any size to include games below 10. Earlier readings stay intact. Chart filters use an archived list from December 2026. An unmatched place may still be on a Roblox chart.';
  list=[];let themes=new Map(),pool=$('pool').value;
  places.forEach(([id,name],i)=>{
  if((pool==='outside'&&chartSet.has(id))||(pool==='inside'&&!chartSet.has(id)))return;
- const now=latest[1][i],old=base[1][i]??null;if(now==null)return;
+ const now=latest[1][i],old=base[1][i]??null;if(now==null||now<+$('threshold').value)return;
  const gain=old==null?null:now-old,rate=old>0?gain/old*100:null,match=tags(name);
  const kind=old==null?(rows.some(([t,v])=>t<=base[0]&&v[i]!=null)?'return':'fresh'):old===0&&now>0?'revived':old>=100&&now>=1000&&now>=old*2?'break':old>=20&&gain>=100&&rate>=50?'early':'other';
  let game={id,i,name,now,old,gain,rate,match,kind};list.push(game);
@@ -87,9 +97,9 @@ function calculate(){
  emerging=groups.filter(g=>g.qualified);
  let breakout=list.filter(g=>g.kind==='break').sort((a,b)=>b.gain-a.gain),early=list.filter(g=>g.kind==='early');
  const card=(label,value,hint)=>'<article><span>'+label+'</span><strong>'+fmt(value)+'</strong><small>'+hint+'</small></article>';
- $('cards').innerHTML=card('Breakout games',breakout.length,'2× or more · 1,000+ now')+card('Early risers',early.length,'+50% and at least 100 gained')+card('Emerging niches',emerging.length,'Multiple titles gaining ground')+card('Listings in scope',list.length,'Of '+fmt(latest[1].filter(n=>n!=null).length)+' on Rolimons');
+ $('cards').innerHTML=card('Breakout games',breakout.length,'2× or more · 1,000+ now')+card('Early risers',early.length,'+50% and at least 100 gained')+card('Emerging niches',emerging.length,'Multiple titles gaining ground')+card('Listings in scope',list.length,'Of '+fmt(latest[1].filter(n=>n!=null).length)+' on Rolimons · before filters');
  const pick=(i,attr,title,sub,v,note)=>'<button class="pick" '+attr+'><span class="rank">'+(i+1)+'</span><span><b>'+esc(title)+'</b><small>'+sub+'</small></span><span><b class="up">'+v+'</b><small>'+note+'</small></span></button>';
- $('overall').innerHTML=latest[1].map((n,i)=>[n,i]).filter(a=>a[0]!=null).sort((a,b)=>b[0]-a[0]).slice(0,5).map(([n,i],rank)=>'<a class="pick" target="_blank" rel="noopener" href="https://www.roblox.com/games/'+places[i][0]+'"><span class="rank">'+(rank+1)+'</span><span><b>'+esc(places[i][1])+'</b></span><span><b>'+fmt(n)+'</b></span></a>').join('');
+ $('overall').innerHTML=latest[1].map((n,i)=>[n,i]).filter(a=>a[0]!=null&&a[0]>=+$('threshold').value).sort((a,b)=>b[0]-a[0]).slice(0,5).map(([n,i],rank)=>'<a class="pick" target="_blank" rel="noopener" href="https://www.roblox.com/games/'+places[i][0]+'"><span class="rank">'+(rank+1)+'</span><span><b>'+esc(places[i][1])+'</b></span><span><b>'+fmt(n)+'</b></span></a>').join('');
  $('leaders').innerHTML=breakout.slice(0,5).map((g,i)=>pick(i,'data-game="'+g.i+'"',g.name,fmt(g.old)+' → '+fmt(g.now)+' players',sig(g.gain),pct(g.rate))).join('')||'<p>No games cleared all thresholds. Try an earlier baseline or Early risers.</p>';
  $('niches').innerHTML=emerging.slice(0,5).map((g,i)=>pick(i,'data-theme="'+esc(g.name)+'"',g.name,'<span class="meter"><i style="width:'+100*g.fast/g.n+'%"></i></span>'+g.fast+' of '+g.n+' grew ≥25%',pct(g.rate),g.hits+' breakouts')).join('')||'<p>No themes qualify for this interval. See all niches for individual results.</p>';
  filter()}
@@ -97,12 +107,12 @@ const labels={break:'Breakout',early:'Early riser',fresh:'New to list',revived:'
 function themeMode(){return $('mode').value==='themes'}
 function filter(){
  let q=$('q').value.trim().toLowerCase(),k=$('theme').value,m=$('mode').value;
- $('threshold').disabled=$('theme').disabled=themeMode();
+ $('theme').disabled=themeMode();
  $('q').placeholder=themeMode()?'Search niches':'Search games or place ID';
- filtered=themeMode()?groups.filter(g=>g.name.toLowerCase().includes(q)):list.filter(g=>(m==='all'||(m==='matched'&&g.old>=100)||g.kind===m)&&(!k||g.match.includes(k))&&g.now>=+$('threshold').value&&(g.name+' '+g.id).toLowerCase().includes(q));
+ filtered=themeMode()?groups.filter(g=>g.name.toLowerCase().includes(q)):list.filter(g=>(m==='all'||(m==='matched'&&g.old>=100)||g.kind===m)&&(!k||g.match.includes(k))&&(g.name+' '+g.id).toLowerCase().includes(q));
  page=0;render()}
 function select(m,k='',jump=true){
- $('mode').value=m;$('theme').value=k;$('threshold').value='0';$('q').value='';
+ $('mode').value=m;$('theme').value=k;$('q').value='';
  sortKey=m==='themes'?'rate':m==='fresh'||m==='all'&&!k?'now':'gain';descending=true;filter();if(jump)$('explore').scrollIntoView({block:'start'})}
 function render(){
  let mode=themeMode();
@@ -128,10 +138,12 @@ document.addEventListener('click',e=>{
  if(theme)select('matched',theme);
  if(sort){descending=sort===sortKey?!descending:sort!=='name';sortKey=sort;page=0;render()}});
 $('rankAll').onclick=()=>{$('pool').value='everyone';calculate();select('all')};
-$('showBreak').onclick=()=>select('break');$('showNiche').onclick=()=>select('themes');$('clear').onclick=()=>select('all','',false);
+$('showBreak').onclick=()=>select('break');$('showNiche').onclick=()=>select('themes');$('clear').onclick=()=>{$('threshold').value='10';applyMinimum();select('all','',false)};
 $('pool').onchange=$('window').onchange=calculate;
 $('mode').onchange=()=>select($('mode').value,'',false);
-for(let k of ['theme','q','threshold'])$(k).oninput=filter;
+for(let k of ['theme','q'])$(k).oninput=filter;
+function applyMinimum(){if(latest)calculate();if(watchState)watchCalc()}
+$('threshold').value='10';$('threshold').onchange=applyMinimum;
 for(let k of ['prev','next'])$(k).onclick=()=>{page+=k==='next'?1:-1;render();$('explore').scrollIntoView()};
 $('down').onclick=()=>{
  const mode=themeMode(),body=[mode?['Theme','Matched','Growing 25%','Breakouts','Median growth %','Players','Gain','Emerging']:['Game','Place ID','Previously charted','Title patterns','Earlier','Later','Gain','Growth %','Signal','Roblox']];
@@ -163,8 +175,9 @@ async function refresh(){
  finally{button.disabled=false;setTimeout(()=>button.textContent='↻ Refresh data',3200)}}
 const timeNow=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 $('refresh').onclick=refresh;
-let watchState,watchSelected,watchFiltered=[],watchGames=[],watchGroup='pinned';
-const groupNames={pinned:'The original 91 games',trials:'Active 24-hour trials',completed:'Completed trials'};
+let watchState,watchSelected,watchFiltered=[],watchGames=[],watchGroup='pinned',watchPage=0;
+const watchPageSize=50;
+const groupNames={pinned:'The original 91 games',trials:'Active 24-hour trials',rotation:'Rotating discoveries',completed:'Completed trials'};
 function groupView(key){
  watchGroup=key;watchSelected=null;
  $('watchQuery').value='';$('watchSource').value='';$('watchPeriod').value='0';$('watchSort').value='gain';
@@ -172,7 +185,7 @@ function groupView(key){
 }
 function watchRoute(){
  const hash=location.hash.slice(1);
- if(hash==='watchlist'||hash==='trials'||hash==='completed')groupView(hash==='watchlist'?'pinned':hash);
+ if(hash==='watchlist'||Object.hasOwn(groupNames,hash))groupView(hash==='watchlist'?'pinned':hash);
  else watchTab(false)
 }
 for(let key of Object.keys(groupNames))$(key+'Tab').onclick=()=>{location.hash=key==='pinned'?'watchlist':key;groupView(key)};
@@ -182,20 +195,28 @@ function watchTab(open){
  if(open&&!watchState)$('watchStamp').textContent='Watchlist not loaded. Refresh data to check GitHub.'}
 $('watchTab').onclick=()=>{location.hash=watchGroup==='pinned'?'watchlist':watchGroup;watchTab(true)};
 $('marketTab').onclick=()=>{location.hash='market-view';watchTab(false)};
+$('rotationLink').onclick=()=>{$('rotationRange').value='0';location.hash='rotation';groupView('rotation');$('switcher').scrollIntoView()};
 window.addEventListener('hashchange',watchRoute);
 watchRoute();
 function loadWatch(w){
  if(!w||!w.games?.length||!w.games.every(g=>/^\d+$/.test(g.place)&&Number.isInteger(g.at)&&Number.isInteger(g.initial))||!w.rows.every(([at,ns])=>Number.isInteger(at)&&ns.length===w.games.length&&ns.every(n=>n==null||Number.isInteger(n)&&n>=0)))return;
  const trials=w.trials||[];
  if(!Array.isArray(trials)||!trials.every(g=>/^\d+$/.test(g.place)&&Number.isInteger(g.initial)&&Number.isInteger(g.started)&&Number.isInteger(g.at)&&(!g.ended||Number.isInteger(g.ended))&&Array.isArray(g.readings)&&g.readings.every(([t,n])=>Number.isInteger(t)&&(n==null||Number.isInteger(n)&&n>=0))))throw Error('Invalid trial data');
+ const rotating=w.rotation||[];
+ if(!Array.isArray(rotating)||!rotating.every(g=>/^\d+$/.test(g.place)&&typeof g.name==='string'&&typeof g.query==='string'&&Number.isInteger(g.at)&&Number.isInteger(g.initial)&&Array.isArray(g.readings)&&g.readings.length&&g.readings.every(([t,n],i)=>Number.isInteger(t)&&t>=g.at&&(!i||t>g.readings[i-1][0])&&(n==null||Number.isInteger(n)&&n>=0))))throw Error('Invalid rotation history');
  watchState=w;
+ const batch=rotating.filter(g=>g.readings.at(-1)[0]===w.rows.at(-1)?.[0]);
+ $('rotationN').textContent=batch.length;
+ $('rotationLink').textContent='Rotating discoveries · '+batch.length+' checked in the latest batch →';
  $('pinN').textContent=w.games.length;$('trialN').textContent=trials.filter(g=>!g.ended).length;$('doneN').textContent=trials.filter(g=>g.ended).length;
  watchCalc()}
 function watchCalc(){
  if(!watchState)return;
- const {rows,trials=[]}=watchState,end=rows.at(-1)?.[0],hours=+$('watchPeriod').value;
+ const {rows,trials=[],rotation=[]}=watchState,end=rows.at(-1)?.[0],hours=+$('watchPeriod').value;
  const pinned=watchGroup==='pinned',done=watchGroup==='completed';
- const games=pinned?watchState.games:trials.filter(g=>Boolean(g.ended)===done);
+ const rotating=watchGroup==='rotation',span=+$('rotationRange').value;
+ $('rotationRange').hidden=!rotating;
+ const games=pinned?watchState.games:rotating?rotation.filter(g=>span?g.readings.at(-1)[0]>end-span*3600:g.readings.at(-1)[0]===end):trials.filter(g=>Boolean(g.ended)===done);
  for(let key of Object.keys(groupNames))$(key+'Tab').setAttribute('aria-pressed',String(key===watchGroup));
  $('watchHeading').textContent=groupNames[watchGroup];
  $('watchLatest').textContent=done?'Final pull':'Latest pull';
@@ -209,12 +230,14 @@ function watchCalc(){
  let base=hours?valid.filter(([t])=>t<cutoff&&Math.abs(t-target)<=5400).sort((a,b)=>Math.abs(a[0]-target)-Math.abs(b[0]-target))[0]:[g.at,g.initial];
  let first=base?.[1]??null,gain=first!=null&&now!=null?now-first:null,rate=first&&gain!=null?100*gain/first:null;
  return {...g,points,valid,now,first,gain,rate,cutoff,bt:base?.[0],peak:Math.max(...valid.map(r=>r[1]))}});
+ const minimum=+$('threshold').value;
+ if(minimum)watchGames=watchGames.filter(g=>g.now!=null&&g.now>=minimum);
  let count=watchGames.filter(g=>g.now!=null).length,comp=watchGames.filter(g=>g.gain!=null),up=comp.filter(g=>g.gain>0),leader=up.slice().sort((a,b)=>b.gain-a.gain)[0];
- const coverage=pinned?'Original search cohort':done?'Final counts from each trial, saved for 30 days':'One game per keyword outside Rolimons, tracked for 24 hours';
+ const coverage=rotating?'Up to 50 games per run · outside Rolimons at selection':pinned?'Original search cohort':done?'Final counts from each trial, saved for 30 days':'One game per keyword outside Rolimons, tracked for 24 hours';
  $('watchStamp').textContent=(end?'Last check · '+date(end)+' ET · ':'')+coverage;
  const box=(label,n,note)=>'<article><span>'+label+'</span><strong>'+n+'</strong><small>'+esc(note)+'</small></article>';
- const lastBox=pinned?box('Follow-up runs',rows.length,'In the last 30 days'):done?box('Archived games',games.length,'No longer sampled'):box('Trial slots',games.length+' / 9',keywords.length+' distinct '+(keywords.length===1?'keyword':'keywords'));
- $('watchCards').innerHTML=box(done?'Final counts':'Latest counts',games.length?count+' / '+games.length:'—','Games with valid readings')+box('Growing',comp.length?up.length:'—',comp.length+' comparable games')+box('Largest gain',leader?sig(leader.gain):'—',leader?.name||'No measured increase')+lastBox;
+ const lastBox=rotating?box('Unique in 24 hours',rotation.filter(g=>g.readings.some(([t,n])=>t>end-86400&&n!=null)).length,'Measured before display filters'):pinned?box('Follow-up runs',rows.length,'In the last 30 days'):done?box('Archived games',games.length,'No longer sampled'):box('Trial slots',games.length+' / 9',keywords.length+' distinct '+(keywords.length===1?'keyword':'keywords'));
+ $('watchCards').innerHTML=box(minimum?'At '+fmt(minimum)+'+ players':done?'Final counts':'Latest counts',games.length?count+' / '+games.length:'—',minimum?'Of all games in this view':'Games with valid readings')+box('Growing',comp.length?up.length:'—',comp.length+' comparable games')+box('Largest gain',leader?sig(leader.gain):'—',leader?.name||'No measured increase')+lastBox;
  watchFilter()}
 function trend(g,mini=false){
  let points=g.points,W=mini?104:980,H=mini?32:196,L=mini?4:68,R=W-(mini?4:52),B=H-(mini?4:33),T=mini?4:19;
@@ -238,16 +261,24 @@ function watchFilter(){
  if(!watchFiltered.some(g=>g.place===watchSelected))watchSelected=watchFiltered[0]?.place;
  $('watchCount').textContent=watchFiltered.length+' matches · Select a game to view its full history above.';
  $('watchExport').disabled=!watchFiltered.length;
- $('watchRows').innerHTML=watchFiltered.map(g=>'<tr data-place="'+g.place+'"><td><button data-pick="'+g.place+'">'+esc(g.name)+'</button></td><td>'+esc(g.query)+'</td><td>'+fmt(g.first)+'</td><td><b>'+fmt(g.now)+'</b></td><td class="'+tone(g.gain)+'">'+sig(g.gain)+'</td><td class="'+tone(g.rate)+'">'+pct(g.rate)+'</td><td>'+trend(g,true)+'</td></tr>').join('')||'<tr><td colspan="7">No matches.</td></tr>';
+ watchPage=0;renderWatchPage()}
+function renderWatchPage(){
+ const start=watchPage*watchPageSize,visible=watchFiltered.slice(start,start+watchPageSize);
+ if(!visible.some(g=>g.place===watchSelected))watchSelected=visible[0]?.place;
+ $('watchPages').hidden=watchFiltered.length<=watchPageSize;
+ $('watchPageText').textContent=(start+1)+'–'+(start+visible.length)+' of '+fmt(watchFiltered.length);
+ $('watchPrev').disabled=watchPage===0;$('watchNext').disabled=start+visible.length>=watchFiltered.length;
+ $('watchRows').innerHTML=visible.map(g=>'<tr data-place="'+g.place+'"><td><button data-pick="'+g.place+'">'+esc(g.name)+'</button>'+(watchGroup==='rotation'?'<small>Checked '+date(g.cutoff)+' ET</small>':'')+'</td><td>'+esc(g.query)+'</td><td>'+fmt(g.first)+'</td><td><b>'+fmt(g.now)+'</b></td><td class="'+tone(g.gain)+'">'+sig(g.gain)+'</td><td class="'+tone(g.rate)+'">'+pct(g.rate)+'</td><td>'+trend(g,true)+'</td></tr>').join('')||'<tr><td colspan="7">No matches.</td></tr>';
  watchFocus()}
+for(let id of ['watchPrev','watchNext'])$(id).onclick=()=>{watchPage+=id==='watchNext'?1:-1;renderWatchPage();document.querySelector('#watch .scroll').scrollTop=0;$('watchHeading').scrollIntoView()};
 function watchFocus(){
  let g=watchFiltered.find(g=>g.place===watchSelected);
  for(let r of $('watchRows').children)r.classList.toggle('active',r.dataset.place===watchSelected);
- if(!g){$('watchFocus').textContent=watchGames.length?'Choose a different search or keyword.':watchGroup==='completed'?'No completed trials yet. The first group moves here at the first check after 24 hours.':'Waiting for eligible search discoveries.';return}
+ if(!g){$('watchFocus').textContent=+$('threshold').value?'No matches. Choose Any size or adjust the search and date range.':watchGames.length?'Choose a different search or keyword.':watchGroup==='rotation'?'No rotating games checked in this period.':watchGroup==='completed'?'No completed trials yet. The first group moves here at the first check after 24 hours.':'Waiting for eligible search discoveries.';return}
  let stat=(label,n)=>'<span><small>'+label+'</small><b>'+n+'</b></span>';
  $('watchFocus').innerHTML='<div class="bar"><div><div class="eyebrow">'+esc(g.query)+'</div><h2>'+esc(g.name)+'</h2></div><a target="_blank" rel="noopener" href="https://www.roblox.com/games/'+g.place+'">Open game ↗</a></div><div class="watchStats">'+stat('Baseline',fmt(g.first))+stat(g.ended?'Final pull':'Latest pull',fmt(g.now))+stat('Player gain',sig(g.gain))+stat('Growth',pct(g.rate))+stat('Peak observed',fmt(g.peak))+'</div><div class="canvas">'+trend(g)+'</div>'+(g.started?'<p><b>'+ (g.ended?(g.end_reason==='duplicate_keyword'?'Ended early to diversify keywords · ':'Completed ')+date(g.ended):'Rotation due after '+date(g.started+86400))+' ET</b> · Trial started '+date(g.started)+' ET · Last checked '+date(g.cutoff)+' ET</p>':'')+'<p>Amber · earlier archive where available. Purple · first search. Green · Roblox follow-ups. '+(g.bt?'Baseline '+date(g.bt)+' ET.':'No reading near the selected baseline.')+(g.now==null?' Last valid count '+fmt(g.valid.at(-1)[1])+' on '+date(g.valid.at(-1)[0])+' ET.':'')+'</p><details><summary>All readings ('+g.points.length+')</summary><div class="history"><table><tbody>'+g.points.slice().reverse().map(([t,n])=>'<tr><td>'+date(t)+'</td><td>'+fmt(n)+'</td><td>'+(t<g.at?'Archive':t===g.at?'Search':'Follow-up')+'</td></tr>').join('')+'</tbody></table></div></details>'}
 $('watchRows').onclick=e=>{let row=e.target.closest('[data-place]');if(row){watchSelected=row.dataset.place;watchFocus();$('watchFocus').scrollIntoView({block:'start'})}};
-$('watchPeriod').onchange=watchCalc;
+$('rotationRange').onchange=$('watchPeriod').onchange=watchCalc;
 for(let k of ['watchQuery','watchSource','watchSort'])$(k).oninput=watchFilter;
 $('watchExport').onclick=()=>{
  let lines=['Place ID,Game,Query,UTC,Source,Players,Group,Trial start UTC,Trial end UTC'];

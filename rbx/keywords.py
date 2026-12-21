@@ -10,16 +10,31 @@ from .api import Client
 QUERIES = ("co op horror", "bus simulator", "tower defense", "find the",
            "survival crafting", "physics sandbox", "escape obby", "shop tycoon",
            "fishing", "football", "school roleplay", "build a boat",
-           "kart racing", "rhythm game", "pet collecting", "dungeon crawler")
+           "kart racing", "rhythm game", "pet collecting", "dungeon crawler",
+           "zombie survival", "restaurant simulator", "dress up", "train simulator",
+           "mining tycoon", "hide and seek", "martial arts", "farming simulator",
+           "co op puzzle", "city building", "basketball", "animal roleplay",
+           "sword fighting", "factory automation", "parkour", "social deduction",
+           "truck driving", "cooking game", "pirate adventure", "incremental game",
+           "disaster survival", "skateboarding", "card battle", "flight simulator",
+           "base building", "horse riding", "tactical shooter", "music creation",
+           "monster collecting", "detective mystery", "ocean exploration", "drawing game")
 ROOT = Path("data/search")
 
 
-def recent(now, root=ROOT):
-    for offset in range(3, -1, -1):
+def recent(now, root=ROOT, days=3):
+    for offset in range(days, -1, -1):
         path = root / ((now.date() - dt.timedelta(days=offset)).isoformat() + ".jsonl")
         if path.exists():
             for line in path.read_text(encoding="utf8").splitlines():
-                yield json.loads(line)
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    print(f"::warning::Skipping a malformed search record in {path.name}")
+                    continue
+                if (isinstance(row, dict) and type(row.get("at")) is int
+                        and isinstance(row.get("query"), str) and isinstance(row.get("games"), dict)):
+                    yield row
 
 
 def choose(history):
@@ -40,7 +55,7 @@ def clean(items):
 
 def capture(root=ROOT, client=None):
     now = dt.datetime.now(dt.timezone.utc)
-    q = choose(recent(now, root))
+    q = choose(recent(now, root, days=7))
     client = client or Client(retries=0, timeout=10)
     games = {}
     universes = {}
