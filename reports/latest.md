@@ -1,87 +1,85 @@
-# Roblox discovery · 2026-12-22
+# Roblox discovery · 2026-12-23
 
-**8,289 Rolimons listings** at Dec 22 00:58 UTC. Counts are concurrent players in the tracked sample. Roblox-wide coverage is unknown.
+**8,296 Rolimons listings** at Dec 23 01:00 UTC. Counts are concurrent players in the tracked sample. Roblox-wide coverage is unknown.
 
-Compared with Dec 21 00:40 UTC, **6 breakouts** among 8,278 matched listings. **6** passed at three checks.
+Compared with Dec 22 00:58 UTC, **5 breakouts** among 8,289 matched listings. **2** passed at three checks.
 
 ## Most played across the whole sample
 
 | Game | Players | Change vs yesterday |
 |---|---:|---:|
-| [Anime Pixel Legends](https://www.roblox.com/games/127888232241302) | 837,058 | -10,044 |
-| [Brookhaven 🎁RP](https://www.roblox.com/games/4924922222) | 438,389 | +53,772 |
-| [Steal An Egg](https://www.roblox.com/games/107778070777162) | 427,692 | +2,746 |
-| [Murder Mystery 2](https://www.roblox.com/games/142823291) | 360,289 | +85,735 |
-| [Blox Fruits](https://www.roblox.com/games/2753915549) | 274,810 | +27,103 |
+| [Anime Pixel Legends](https://www.roblox.com/games/127888232241302) | 1,001,162 | +164,104 |
+| [Steal An Egg](https://www.roblox.com/games/107778070777162) | 432,445 | +4,753 |
+| [Brookhaven 🎁RP](https://www.roblox.com/games/4924922222) | 422,681 | -15,708 |
+| [Blox Fruits](https://www.roblox.com/games/2753915549) | 331,422 | +56,612 |
+| [Murder Mystery 2](https://www.roblox.com/games/142823291) | 307,008 | -53,281 |
 
 ## Prototype ideas
 
 Ranked by median change across title matches. Rising themes need 10% median growth and three growing games. Other ideas are exploratory.
 
-### Alley Cup
+### The Quiet Cart
 
-Play two-on-two football on rooftops where wall passes charge a team shot.
+Two players move a rattling supply cart through a sleeping museum. One steers while the other catches loose exhibits.
 
-**Exploratory · football** — 20 of 28 titles grew. Median change +5.4%. Example: [\[❄️\] Ragdoll Soccer](https://www.roblox.com/games/106931373443671) went from 45,575 to 48,012.
+**Exploratory · co op horror** — 25 of 37 titles grew. Median change +2.7%. Example: [Build Your Backrooms](https://www.roblox.com/games/134363641369914) went from 1,216 to 1,526.
 
-**First playtest** — Compare rematches on one court with and without the wall bonus.
+**First playtest** — Can a pair learn the noise rules without a tutorial?
 
-### Canal Couriers
+### Repair Alley
 
-Build a delivery boat that must fit through low bridges while carrying top-heavy cargo.
+Buy broken gadgets, diagnose them with one tool and sell the parts or the repair.
 
-**Exploratory · build a boat** — 6 of 9 titles grew. Median change +4.2%. Example: [Build A Boat For Treasure](https://www.roblox.com/games/537413528) went from 11,735 to 12,228.
+**Exploratory · shop tycoon** — 53 of 98 titles grew. Median change +1.7%. Example: [Operation Genesis 2 - SECRET SHOP!!!!](https://www.roblox.com/games/7168800227) went from 313 to 631. Search also found 21 places outside the list.
 
-**First playtest** — Can players identify why their first boat tipped and improve it?
+**First playtest** — Give each object two repair paths and see which tradeoffs players notice.
 
-### Parcel Lab
+### Rush Hour Relay
 
-Build a contraption from springs and fans to deliver fragile parcels across a moving factory.
+Teams trade a crowded minibus at checkpoints and decide who boards before the doors close.
 
-**Exploratory · physics sandbox** — 33 of 58 titles grew. Median change +2.2%. Example: [Hyper Realistic Ragdoll](https://www.roblox.com/games/101277003916102) went from 89,592 to 96,056.
+**Exploratory · bus simulator** — 7 of 12 titles grew. Median change +0.6%. Example: [\[🎄\] Desert Bus](https://www.roblox.com/games/14662419251) went from 680 to 813. Search also found 30 places outside the list.
 
-**First playtest** — Can testers solve one route in three different ways?
+**First playtest** — Can a two-minute route prompt a voluntary rematch?
 
 ## Breakouts to inspect
 
 At least 100 players yesterday, at least double that figure and 1,000+ now. Repeat means three distinct paired checks in the last five hours, at least 30 minutes apart.
 
-- [🎄PINKIE PROMISE \[HORROR\]](https://www.roblox.com/games/75815532269840) · 6,232 → **15,394** (2.5×) · repeat
-- [Examination](https://www.roblox.com/games/10165583746) · 1,526 → **6,005** (3.9×) · repeat
-- [\[NEW🦖\] Terminal \[Escape Room\]](https://www.roblox.com/games/14026026722) · 551 → **4,937** (9.0×) · repeat
-- [Prism Runway Show💎](https://www.roblox.com/games/118447215156914) · 988 → **4,277** (4.3×) · repeat
-- [Coded Fashion Show](https://www.roblox.com/games/70631759698187) · 2,532 → **5,221** (2.1×) · repeat
-- [\[🎅\] Anime Dice](https://www.roblox.com/games/113290951185459) · 662 → **2,093** (3.2×) · repeat
+- [\[❄️\] Derelict](https://www.roblox.com/games/9756976552) · 118 → **1,233** (10.4×) · repeat
+- [\[UPD\] Ragdoll Hood](https://www.roblox.com/games/103703599915814) · 828 → **1,879** (2.3×) · repeat
+- [\[5x WEEKEND\] Farm Egg Evolution](https://www.roblox.com/games/137170053736087) · 221 → **5,125** (23.2×)
+- [⭐DoW⭐ - Dogs of War](https://www.roblox.com/games/15555246249) · 278 → **1,191** (4.3×)
+- [NBA: Heroes 🏀 \[🧙‍♂️LUKA DONČIĆ✨\]](https://www.roblox.com/games/126424052816775) · 679 → **1,402** (2.1×)
 
-## 11 listings absent from yesterday’s comparison
+## 7 listings absent from yesterday’s comparison
 
 These can be older games added to the sample.
 
-- [Destroy Planets for Powers!](https://www.roblox.com/games/77455314188256) · 15,787
-- [❄️The Purge](https://www.roblox.com/games/104699343486922) · 7,319
-- [SUPES \[🎅UPDATE\]](https://www.roblox.com/games/83200528182906) · 4,503
-- [\[🎄 CHRISTMAS\] Home Front: WW2 Army Tycoon](https://www.roblox.com/games/90629181124172) · 1,430
-- [Impact Arena \[Update 1.1\]](https://www.roblox.com/games/15191470450) · 1,147
-- [\[UPD\] Ragdoll Hood](https://www.roblox.com/games/103703599915814) · 828
-- [\[🎁UPD\] Bite by Morning](https://www.roblox.com/games/86229270590133) · 714
-- [\[🎄FINALE\] Honey Tower Defense 🍯](https://www.roblox.com/games/99379559064440) · 346
+- [Eleons](https://www.roblox.com/games/135338626509366) · 36,649
+- [\[❄️\] Musket Defender](https://www.roblox.com/games/115914101861407) · 3,297
+- [Anime Chess](https://www.roblox.com/games/123208467245916) · 2,362
+- [\[🌊\] +1 Speed Swimming](https://www.roblox.com/games/87989016212039) · 2,343
+- [Loop \[BETA\]](https://www.roblox.com/games/97694772546348) · 247
+- [\[📣UPDATE 1📣\] Toilet Legacy Defense](https://www.roblox.com/games/74471742391826) · 218
+- [Americana \[EARLY ACCESS\]](https://www.roblox.com/games/132351849506997) · 194
 
 ## Targeted searches beyond Rolimons
 
-23 of 23 attempts returned games in the last day. **509 distinct places outside the current list.** Showing 20–999 player games first, then other matches. Counts are from Roblox at search time.
+23 of 23 attempts returned games in the last day. **547 distinct places outside the current list.** Showing 20–999 player games first, then other matches. Counts are from Roblox at search time.
 
-- [\[🎁\] Risky Pirates!](https://www.roblox.com/games/77276284223221) · 968 players · pirate adventure · Dec 21 19:45 UTC
-- [\[❄️WINTER UPD\] Offroad Mudding 🚜](https://www.roblox.com/games/129152273164697) · 898 players · truck driving · Dec 21 17:43 UTC
-- [Sail Me!](https://www.roblox.com/games/124159981366805) · 881 players · pirate adventure · Dec 21 19:45 UTC
-- [\[🎄\] Build an Egg Farm](https://www.roblox.com/games/86996421935225) · 860 players · farming simulator · Dec 21 08:59 UTC
-- [House of Guilt \[ALPHA\]](https://www.roblox.com/games/92351675237029) · 845 players · social deduction · Dec 21 16:49 UTC
-- [🎄Animal Life: Forest RP⛄](https://www.roblox.com/games/9176945447) · 840 players · animal roleplay · Dec 21 12:58 UTC
-- [\[FREE AVA X10🌿\] Mount Teduh](https://www.roblox.com/games/121759925193585) · 836 players · parkour · Dec 21 15:50 UTC
-- [\[🎖️\] Fruit Farm Empire](https://www.roblox.com/games/89738739809920) · 827 players · farming simulator · Dec 21 08:59 UTC
-- [Winch Log Simulator \[BETA\]](https://www.roblox.com/games/98572303171584) · 769 players · farming simulator · Dec 21 08:59 UTC
-- [Don't Repeat Eachother](https://www.roblox.com/games/121458626573153) · 714 players · social deduction · Dec 21 16:49 UTC
-- [Hide and Seek Color Block](https://www.roblox.com/games/12741076670) · 670 players · hide and seek · Dec 21 05:58 UTC
-- [Realistic Truck Simulator](https://www.roblox.com/games/90306286578961) · 653 players · truck driving · Dec 21 17:43 UTC
+- [⚽Aura Football \[💥PHONK\]](https://www.roblox.com/games/95784893420853) · 996 players · football · Dec 22 18:52 UTC
+- [\[NEW\] Ocean Life](https://www.roblox.com/games/125459472777832) · 985 players · ocean exploration · Dec 22 08:09 UTC
+- [\[VS TABI\] Friday Night Partying](https://www.roblox.com/games/97923943452128) · 975 players · rhythm game · Dec 22 22:41 UTC
+- [Build a Boat to Explore \[🎅XMAS!❄️\]](https://www.roblox.com/games/137189647756871) · 958 players · build a boat · Dec 22 20:45 UTC
+- [Copy The Drawing 🎨](https://www.roblox.com/games/102707722047411) · 947 players · drawing game · Dec 22 09:51 UTC
+- [Bus Explorer Indonesia](https://www.roblox.com/games/116365546508507) · 932 players · bus simulator · Dec 22 10:49 UTC
+- [Fust Survival \[CHRISTMAS EVENT\]](https://www.roblox.com/games/79862723087324) · 931 players · survival crafting · Dec 22 14:02 UTC
+- [ProRiders \[BETA\]🎄❄️](https://www.roblox.com/games/131297855122219) · 921 players · horse riding · Dec 22 02:53 UTC
+- [PISTOL DUELS \[❄️SALE\]](https://www.roblox.com/games/82835505740239) · 904 players · tactical shooter · Dec 22 03:51 UTC
+- [Find The Pou Poos 💩](https://www.roblox.com/games/76457613648658) · 861 players · find the · Dec 22 12:56 UTC
+- [ESCAPE PEPE'S GYM OBBY! (OBBY)](https://www.roblox.com/games/99475404148278) · 850 players · escape obby · Dec 22 15:50 UTC
+- [💖 Sprunki RP ROLEPLAY 2D/3D!](https://www.roblox.com/games/128408438948248) · 805 players · music creation · Dec 22 04:52 UTC
 
 ## Reading the evidence
 
