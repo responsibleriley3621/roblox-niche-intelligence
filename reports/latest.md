@@ -1,59 +1,54 @@
-# Roblox discovery · 2026-12-30
+# Roblox discovery · 2026-12-31
 
-**8,327 Rolimons listings** at Dec 30 00:58 UTC. Counts are concurrent players in the tracked sample. Roblox-wide coverage is unknown.
+**8,327 Rolimons listings** at Dec 31 00:56 UTC. Counts are concurrent players in the tracked sample. Roblox-wide coverage is unknown.
 
-Compared with Dec 29 01:48 UTC, **8 breakouts** among 8,327 matched listings. **6** passed at three checks.
+Compared with Dec 30 00:58 UTC, **3 breakouts** among 8,327 matched listings. **2** passed at three checks.
 
 ## Most played across the whole sample
 
 | Game | Players | Change vs yesterday |
 |---|---:|---:|
-| [\[FREE 🎁\] Blox Fruits](https://www.roblox.com/games/2753915549) | 806,237 | +14,023 |
-| [Anime Pixel Legends](https://www.roblox.com/games/127888232241302) | 776,818 | -1,572 |
-| [Brookhaven 🎁RP](https://www.roblox.com/games/4924922222) | 457,467 | -10,261 |
-| [Steal An Egg](https://www.roblox.com/games/107778070777162) | 425,695 | -70,884 |
-| [Murder Mystery 2](https://www.roblox.com/games/142823291) | 412,915 | +137,467 |
+| [Anime Pixel Legends](https://www.roblox.com/games/127888232241302) | 994,610 | +217,792 |
+| [\[FREE 🎁\] Blox Fruits](https://www.roblox.com/games/2753915549) | 718,767 | -87,470 |
+| [Brookhaven 🎁RP](https://www.roblox.com/games/4924922222) | 461,332 | +3,865 |
+| [Steal An Egg](https://www.roblox.com/games/107778070777162) | 444,532 | +18,837 |
+| [Murder Mystery 2](https://www.roblox.com/games/142823291) | 306,436 | -106,479 |
 
 ## Prototype ideas
 
 Ranked by median change across title matches. Rising themes need 10% median growth and three growing games. Other ideas are exploratory.
 
-### Lost Property Office
+### Borrowed Batteries
 
-Match odd customer stories to objects hidden in a train station that rearranges after every arrival.
+Players pass one battery between towers, trading a stronger shot now for an unguarded lane later.
 
-**Exploratory · find the** — 8 of 17 titles grew. Median change +0.0%. Example: [Find the Brainrot \[708\]](https://www.roblox.com/games/136407404714539) went from 618 to 804.
+**Exploratory · tower defense** — 12 of 34 titles grew. Median change -1.7%. Example: [\[🎄XMAS\] Skibidi Tower Defense](https://www.roblox.com/games/15444929588) went from 8,157 to 8,303. Search also found 12 places outside the list.
 
-**First playtest** — Test five clues. Can players solve the last clue using earlier discoveries?
+**First playtest** — Try three towers and one boss. Count deliberate passes between teammates.
 
-### Alley Cup
+### Tiny Town Detectives
 
-Play two-on-two football on rooftops where wall passes charge a team shot.
+A giant spots clues from above while a tiny partner slips inside buildings to retrieve them.
 
-**Exploratory · football** — 9 of 28 titles grew. Median change -3.0%. Example: [Realistic Street Soccer](https://www.roblox.com/games/14315258385) went from 15,907 to 16,456. Search also found 26 places outside the list.
+**Exploratory · find the** — 4 of 17 titles grew. Median change -3.1%. Example: [\[🔥\] Find The Noobs (370)](https://www.roblox.com/games/114366007319125) went from 1,002 to 1,185.
 
-**First playtest** — Compare rematches on one court with and without the wall bonus.
+**First playtest** — Build a toy street. Check whether players actively share clues.
 
-### Exit Maintenance
+### Wobbly Rescue
 
-One player repairs the course while the other runs it. Fixing one gap opens another.
+Assemble a rescue crane from awkward parts and lift stranded bots without toppling over.
 
-**Exploratory · escape obby** — 57 of 162 titles grew. Median change -3.7%. Example: [13 Days to Escape](https://www.roblox.com/games/134117451433332) went from 28,476 to 30,724.
+**Exploratory · physics sandbox** — 13 of 63 titles grew. Median change -4.0%. Example: [\[UPD\] Realistic Ragdoll MMA 🥊](https://www.roblox.com/games/124780003623150) went from 5,431 to 6,174.
 
-**First playtest** — Can roles reverse at the midpoint without stopping play?
+**First playtest** — Do failed rescues lead to redesigns within a minute?
 
 ## Breakouts to inspect
 
 At least 100 players yesterday, at least double that figure and 1,000+ now. Repeat means three distinct paired checks in the last five hours, at least 30 minutes apart.
 
-- [ABA](https://www.roblox.com/games/1458767429) · 15,457 → **38,719** (2.5×) · repeat
-- [Anime Reborn \[🎁CHRISTMAS UPD\]](https://www.roblox.com/games/17046374415) · 3,884 → **9,441** (2.4×) · repeat
-- [\[❄️🦆\] Detective Duck](https://www.roblox.com/games/131572543049913) · 842 → **5,465** (6.5×) · repeat
-- [⭐DoW⭐ - Dogs of War](https://www.roblox.com/games/15555246249) · 278 → **2,151** (7.7×) · repeat
-- [\[🎄\] Anime Life](https://www.roblox.com/games/111894976456494) · 897 → **2,512** (2.8×) · repeat
-- [\[🎃\] Anime Expeditions](https://www.roblox.com/games/84515722934860) · 690 → **1,720** (2.5×) · repeat
-- [Realistic Ragdoll Traps](https://www.roblox.com/games/91173480534811) · 3,376 → **12,694** (3.8×)
-- [Anime Guardians X \[ RELEASE🎉\]](https://www.roblox.com/games/17282336195) · 880 → **7,296** (8.3×)
+- [\[🎁\] KPop Demon Hunters](https://www.roblox.com/games/118806061296143) · 596 → **2,569** (4.3×) · repeat
+- [\[Squids 🦑\] Mermaid Isle](https://www.roblox.com/games/18956320538) · 597 → **2,136** (3.6×) · repeat
+- [\[🎅\] MAHANAKHON RACING](https://www.roblox.com/games/104549080643413) · 1,550 → **3,826** (2.5×)
 
 ## 0 listings absent from yesterday’s comparison
 
@@ -62,20 +57,20 @@ These can be older games added to the sample.
 
 ## Targeted searches beyond Rolimons
 
-21 of 21 attempts returned games in the last day. **508 distinct places outside the current list.** Showing 20–999 player games first, then other matches. Counts are from Roblox at search time.
+24 of 24 attempts returned games in the last day. **562 distinct places outside the current list.** Showing 20–999 player games first, then other matches. Counts are from Roblox at search time.
 
-- [Design Clothing!](https://www.roblox.com/games/5477893142) · 981 players · dress up · Dec 29 16:50 UTC
-- [Rank My Avatar 👑](https://www.roblox.com/games/134096136636637) · 973 players · dress up · Dec 29 16:50 UTC
-- [\[NEW WORLDS!🎁\] Raise a Catgirl](https://www.roblox.com/games/117950139707792) · 915 players · pet collecting · Dec 29 11:46 UTC
-- [Train Crash Sandbox \[BETA\]](https://www.roblox.com/games/119765013506039) · 910 players · train simulator · Dec 29 17:45 UTC
-- [Marching Band: Rehearsal Site🎺](https://www.roblox.com/games/91005568012348) · 905 players · rhythm game · Dec 29 10:52 UTC
-- [\[FREE 🎁\] Backyard Football](https://www.roblox.com/games/95980437753427) · 838 players · football · Dec 29 05:52 UTC
-- [🕵️‍♂️ Hide And Morph \[UPD 15\]](https://www.roblox.com/games/92443936807887) · 806 players · hide and seek · Dec 29 19:52 UTC
-- [\[INT\] Classmate](https://www.roblox.com/games/127525231549271) · 800 players · school roleplay · Dec 29 07:19 UTC
-- [(🎄) ⚽ Be a Soccer Star](https://www.roblox.com/games/96376146037658) · 785 players · football · Dec 29 05:52 UTC
-- [Would You Rather: Christmas Outfit Tower 🎄](https://www.roblox.com/games/99296600207055) · 780 players · dress up · Dec 29 16:50 UTC
-- [Drive the train to the end.](https://www.roblox.com/games/18133095266) · 774 players · train simulator · Dec 29 17:45 UTC
-- [Soccer Squads](https://www.roblox.com/games/122247017826475) · 746 players · football · Dec 29 05:52 UTC
+- [Escape Kitty's House! \[OBBY\]](https://www.roblox.com/games/85494335089965) · 961 players · parkour · Dec 30 04:56 UTC
+- [Skate for Animals!](https://www.roblox.com/games/93689328551068) · 933 players · skateboarding · Dec 30 12:55 UTC
+- [\[⭐1.0 UPDATE\] Run A Diner](https://www.roblox.com/games/98388481532725) · 914 players · cooking game · Dec 30 08:11 UTC
+- [Marching Band: Rehearsal Site🎺](https://www.roblox.com/games/91005568012348) · 903 players · music creation · Dec 30 18:51 UTC
+- [Funky Duels! \[FNF\]](https://www.roblox.com/games/120511427220580) · 883 players · music creation · Dec 30 18:51 UTC
+- [\[🎄XMAS🥞\] Paint a Flag Pancake!](https://www.roblox.com/games/89003207075157) · 870 players · drawing game · Dec 30 22:42 UTC
+- [Math Glass Bridge 📚](https://www.roblox.com/games/123895085597199) · 865 players · parkour · Dec 30 04:56 UTC
+- [RO-CAM](https://www.roblox.com/games/72746154142907) · 817 players · tactical shooter · Dec 30 17:44 UTC
+- [\[🛡️\] Build Voxel World](https://www.roblox.com/games/84880526923455) · 790 players · base building · Dec 30 15:55 UTC
+- [\[FOALS 🍼\] Clover Valley Ranch 🐴 Horse Riding](https://www.roblox.com/games/76896412977752) · 778 players · horse riding · Dec 30 16:48 UTC
+- [📱 My Tech Factory](https://www.roblox.com/games/91535204466440) · 777 players · factory automation · Dec 30 03:54 UTC
+- [New York Taxi Simulator 🚕](https://www.roblox.com/games/77792272690728) · 773 players · bus simulator · Dec 30 23:38 UTC
 
 ## Reading the evidence
 
